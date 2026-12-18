@@ -1,0 +1,20 @@
+﻿using ECommerce.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace ECommerce.Infrastructure.Persistence.Configurations
+{
+    public class ProductTypeConfiguration
+        : IEntityTypeConfiguration<ProductType>
+    {
+        public void Configure(EntityTypeBuilder<ProductType> builder)
+        {
+            builder.Property(b => b.Name)
+                   .IsRequired()
+                   .HasMaxLength(200);
+            builder.HasIndex(b => b.Name)
+                .IsUnique();
+
+        }
+    }
+}

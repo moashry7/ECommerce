@@ -1,0 +1,46 @@
+﻿using ECommerce.Domain.Common;
+using ECommerce.Domain.Entities;
+using ECommerce.Domain.Repositories;
+using ECommerce.UseCases.Products.Specifications;
+using MediatR;
+
+
+namespace ECommerce.UseCases.Products.Commands.UpdateProduct
+{
+    public sealed class UpdateProductCommandHandler(
+     IRepository<Product> repository,
+     IUnitOfWork unitOfWork) : IRequestHandler<UpdateProductCommand, Result>
+    {
+        public async Task<Result> Handle(UpdateProductCommand command, CancellationToken ct)
+        {
+          
+            var product = await repository.FirstOrDefaultAsync(new ProductForUpdateSpecification(command.Id), ct);
+
+            if (product is null)
+                return Result.Failure(ProductErrors.NotFound);
+
+            var detailsResult = product.UpdateDetails(
+                command.Name,
+                command.Description,
+                command.PictureUrl,
+                command.Price);
+
+            if (detailsResult.IsFailure)
+                return detailsResult;
+
+            var brandResult = product.ChangeBrand(command.ProductBrandId);
+
+            if (brandResult.IsFailure)
+                return brandResult;
+
+            var typeResult = product.ChangeType(command.ProductTypeId);
+
+            if (typeResult.IsFailure)
+                return typeResult;
+
+            await unitOfWork.SaveChangesAsync(ct);
+
+            return Result.Success();
+        }
+    } 
+}

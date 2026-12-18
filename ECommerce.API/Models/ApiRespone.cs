@@ -1,0 +1,58 @@
+﻿using System.Text.Json.Serialization;
+
+namespace ECommerce.API.Models;
+
+public class ApiRespone<T>
+{
+    public bool Success { get; set; } = true;
+    public string? Message { get; set; }
+    public T? Data { get; set; }
+    public ApiMeta Meta { get; set; } = new();
+
+    public static ApiRespone<T> Ok(T data, string traceId, string? message = null, PaginationMeta? pagination = null)
+    {
+        return new ApiRespone<T>
+        {
+            Success = true,
+            Data = data,
+            Meta = new ApiMeta
+            {
+                TraceId = traceId,
+                Pagination = pagination
+            },
+            Message = message
+        };
+    }
+
+}
+
+
+public class ApiMeta
+{
+    public string TraceId { get; set; } = string.Empty;
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public PaginationMeta? Pagination { get; set; }
+
+}
+
+public class PaginationMeta
+{
+    public int PageSize { get; set; }
+    public int PageNumber { get; set; }
+    public int TotalCount { get; set; }
+    public int TotalPages { get; set; }
+    public bool HasNextPage { get; set; }
+    public bool HasPreviousPage { get; set; }
+
+
+    public PaginationMeta(int pageSize, int pageNumber, int totalCount)
+    {
+        PageSize = pageSize;
+        PageNumber = pageNumber;
+        TotalCount = totalCount;
+        TotalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+        HasNextPage = PageNumber < TotalPages;
+        HasPreviousPage = PageNumber > 1;
+    }
+}

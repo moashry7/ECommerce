@@ -1,0 +1,42 @@
+[
+  {
+    "Id": "a1b2c3d4-e5f6-4789-8abc-123456789001",
+    "Name": "Nike"
+  },
+  {
+    "Id": "a1b2c3d4-e5f6-4789-8abc-123456789002",
+    "Name": "Adidas"
+  },
+  {
+    "Id": "a1b2c3d4-e5f6-4789-8abc-123456789003",
+    "Name": "Puma"
+  },
+  {
+    "Id": "a1b2c3d4-e5f6-4789-8abc-123456789004",
+    "Name": "Zara"
+  },
+  {
+    "Id": "a1b2c3d4-e5f6-4789-8abc-123456789005",
+    "Name": "H&M"
+  },
+  {
+    "Id": "a1b2c3d4-e5f6-4789-8abc-123456789006",
+    "Name": "Levi's"
+  },
+  {
+    "Id": "a1b2c3d4-e5f6-4789-8abc-123456789007",
+    "Name": "LC Waikiki"
+  },
+  {
+    "Id": "a1b2c3d4-e5f6-4789-8abc-123456789008",
+    "Name": "Pull&Bear"
+  },
+  {
+    "Id": "a1b2c3d4-e5f6-4789-8abc-123456789009",
+    "Name": "Tommy Hilfiger"
+  },
+  {
+    "Id": "a1b2c3d4-e5f6-4789-8abc-123456789010",
+    "Name": "Converse"
+  }
+]

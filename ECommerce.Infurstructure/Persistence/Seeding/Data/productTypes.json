@@ -1,0 +1,62 @@
+[
+  {
+    "Id": "b1c2d3e4-f5a6-4789-8abc-123456789001",
+    "Name": "T-Shirts"
+  },
+  {
+    "Id": "b1c2d3e4-f5a6-4789-8abc-123456789002",
+    "Name": "Shirts"
+  },
+  {
+    "Id": "b1c2d3e4-f5a6-4789-8abc-123456789003",
+    "Name": "Jeans"
+  },
+  {
+    "Id": "b1c2d3e4-f5a6-4789-8abc-123456789004",
+    "Name": "Trousers"
+  },
+  {
+    "Id": "b1c2d3e4-f5a6-4789-8abc-123456789005",
+    "Name": "Hoodies"
+  },
+  {
+    "Id": "b1c2d3e4-f5a6-4789-8abc-123456789006",
+    "Name": "Jackets"
+  },
+  {
+    "Id": "b1c2d3e4-f5a6-4789-8abc-123456789007",
+    "Name": "Shorts"
+  },
+  {
+    "Id": "b1c2d3e4-f5a6-4789-8abc-123456789008",
+    "Name": "Sportswear"
+  },
+  {
+    "Id": "b1c2d3e4-f5a6-4789-8abc-123456789009",
+    "Name": "Shoes"
+  },
+  {
+    "Id": "b1c2d3e4-f5a6-4789-8abc-123456789010",
+    "Name": "Accessories"
+  },
+  {
+    "Id": "b1c2d3e4-f5a6-4789-8abc-123456789011",
+    "Name": "Sweaters"
+  },
+  {
+    "Id": "b1c2d3e4-f5a6-4789-8abc-123456789012",
+    "Name": "Dresses"
+  },
+  {
+    "Id": "b1c2d3e4-f5a6-4789-8abc-123456789013",
+    "Name": "Skirts"
+  },
+  {
+    "Id": "b1c2d3e4-f5a6-4789-8abc-123456789014",
+    "Name": "Underwear"
+  },
+  {
+    "Id": "b1c2d3e4-f5a6-4789-8abc-123456789015",
+    "Name": "Socks"
+  }
+]
