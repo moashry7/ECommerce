@@ -1,4 +1,5 @@
 ﻿using System.Reflection;
+using ECommerce.Domain.Common;
 using ECommerce.Domain.Entities;
 
 namespace ArchitectureTests;
@@ -24,14 +25,15 @@ public class DomainEncapsulationTests
         Assert.NotNull(setter);
         Assert.True(setter!.IsPrivate);
     }
+
     [Fact]
-    public void Product_Should_Have_Public_Static_Create_Method()
+    public void Product_Should_Have_Public_Static_Create_Method_Returning_Result()
     {
         var method = typeof(Product).GetMethod(
             "Create",
             BindingFlags.Public | BindingFlags.Static);
 
         Assert.NotNull(method);
-        Assert.Equal(typeof(Product), method!.ReturnType);
+        Assert.Equal(typeof(Result<Product>), method!.ReturnType);
     }
 }
