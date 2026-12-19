@@ -1,43 +1,83 @@
+using Asp.Versioning;
 using ECommerce.API;
 using ECommerce.Infrastructure;
 using ECommerce.Infrastructure.Persistence.DbContexts;
 using ECommerce.Infrastructure.Persistence.Seeding;
 using ECommerce.UseCases;
 using Microsoft.EntityFrameworkCore;
+using Serilog;
+// ضيف الـ using بتوع StoreDbContext و DatabaseSeeder و AddPresentation/AddInfrastructure/AddApplication
+// حسب الـ namespaces عندك (Ctrl+. في Visual Studio)
 
-var builder = WebApplication.CreateBuilder(args);
+Log.Logger = new LoggerConfiguration()
+    .WriteTo.Console()
+    .CreateBootstrapLogger();
 
-builder.Services.AddPresentation();
-builder.Services.AddInfrastructure(builder.Configuration);
-builder.Services.AddApplication();
-
-var app = builder.Build();
-
-
-
-
-if (app.Environment.IsDevelopment())
+try
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    var builder = WebApplication.CreateBuilder(args);
 
+    builder.Host.UseSerilog((context, services, configuration) => configuration
+        .ReadFrom.Configuration(context.Configuration)
+        .ReadFrom.Services(services)
+        .Enrich.FromLogContext());
+
+    builder.Services.AddOutputCache(option =>
+    {
+        option.AddPolicy("Products", policy =>
+        {
+            policy.Expire(TimeSpan.FromMinutes(1))
+                .SetVaryByQuery("pageSize", "pageNumber");
+        });
+    });
+    builder.Services.AddPresentation();
+    builder.Services.AddInfrastructure(builder.Configuration);
+    builder.Services.AddApplication();
+
+    var app = builder.Build();
+
+    app.UseSerilogRequestLogging();
+
+    app.UseExceptionHandler();
+
+    app.UseOutputCache();
+
+    if (app.Environment.IsDevelopment())
+    {
+        app.UseSwagger();
+
+        app.UseSwaggerUI(options =>
+        {
+            foreach (var description in app.DescribeApiVersions())
+            {
+                options.SwaggerEndpoint(
+                    $"/swagger/{description.GroupName}/swagger.json",
+                    description.GroupName.ToUpperInvariant());
+            }
+        });
+
+        await using var scope = app.Services.CreateAsyncScope();
+
+        var dbSeed = scope.ServiceProvider.GetRequiredService<DataBaseSeeder>();
+        var dbContext = scope.ServiceProvider.GetRequiredService<StoreDbContext>();
+
+        await dbContext.Database.MigrateAsync();
+        await dbSeed.SeedAll();
+    }
+
+    // app.UseHttpsRedirection();   // لو محتاجه
+    // app.UseAuthentication();     // لو فيه auth
+    // app.UseAuthorization();      // لازم قبل MapControllers
+
+    app.MapControllers();
+
+    await app.RunAsync();
 }
-if (app.Environment.IsDevelopment())
+catch (Exception ex)
 {
-
-    await using var scope = app.Services.CreateAsyncScope();
-
-    var dbSeeder = scope.ServiceProvider.GetRequiredService<DataBaseSeeder>();
-    var dbContext = scope.ServiceProvider.GetRequiredService<StoreDbContext>();
-
-    await dbContext.Database.MigrateAsync();
-    await dbSeeder.SeedAll();
- 
+    Log.Fatal(ex, "Application terminated unexpectedly");
 }
-app.UseExceptionHandler();
-app.UseHttpsRedirection();
-app.UseRateLimiter();
-app.MapControllers();
-
-app.Run();
-
+finally
+{
+    await Log.CloseAndFlushAsync();
+}

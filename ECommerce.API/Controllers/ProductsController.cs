@@ -1,72 +1,23 @@
-﻿//using Asp.Versioning;
-//using ECommerce.API.Models;
-//using ECommerce.UseCases.Products;
-//using ECommerce.UseCases.Products.Dtos;
-//using ECommerce.UseCases.Products.Queries.GetAllProducts;
-//using ECommerce.UseCases.Products.Queries.GetProductById;
-//using Microsoft.AspNetCore.Mvc;
-
-//namespace ECommerce.API.Controllers
-//{
-//    public class ProductsController(GetAllProductsQuery getAllProductQuery, GetByIdProductQuery getByIdProductQuery) : ApiControllerBase
-//    {
-//        [HttpGet]
-//        [ProducesResponseType(typeof(ApiRespone<IReadOnlyList<GetAllProductsResponse>>), StatusCodes.Status200OK)]
-//        public async Task<ActionResult<ApiRespone<IReadOnlyList<GetAllProductsResponse>>>> GetAll(CancellationToken ct = default)
-//        {
-//            var result = await getAllProductQuery.ExecuteAsync(ct);
-//           if(result.IsFailure)
-//                return Problem(result);
-//           return Ok(ApiRespone<IReadOnlyList<GetAllProductsResponse>>.Ok(result.Value,HttpContext.TraceIdentifier));
-//        }
-
-
-
-//        /// <summary>
-//        /// Retrieves a product by its unique identifier.
-//        /// </summary>
-//        /// <param name="id">The unique identifier of the product.</param>
-//        /// <param name="ct">The cancellation token.</param>
-//        /// <returns>
-//        /// Returns the product details if found.
-//        /// </returns>
-//        /// <response code="200">product was found successfully.</response>
-//        /// <response code="400">product was not found.</response>
-
-//        [HttpGet("{id:guid}")]
-//        [ProducesResponseType(typeof(ApiRespone<GetProductByIdResponse>), StatusCodes.Status200OK)]
-//        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-//        public async Task<ActionResult<ApiRespone<GetProductByIdResponse>>> GetById(Guid id, CancellationToken ct = default)
-//        {
-//            var result = await getByIdProductQuery.ExecuteAsync(id, ct);
-//            if(result.IsFailure)
-//                return Problem(result);
-//            return Ok(ApiRespone<GetProductByIdResponse>.Ok(result.Value, HttpContext.TraceIdentifier));
-//        }
-//    }
-//}
-
-using ECommerce.API.Extensions;
-using ECommerce.API.Models;
+﻿using ECommerce.API.Models;
 using ECommerce.UseCases.Products.Commands.CreateProduct;
 using ECommerce.UseCases.Products.Commands.DeleteProduct;
 using ECommerce.UseCases.Products.Commands.UpdateProduct;
 using ECommerce.UseCases.Products.Dtos;
 using ECommerce.UseCases.Products.Queries;
-using ECommerce.UseCases.Products.Queries.GetAllProducts;
 using ECommerce.UseCases.Products.Queries.GetPagedProducts;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.AspNetCore.OutputCaching;
 
 namespace ECommerce.API.Controllers
 {
     public class ProductsController(ISender sender) : ApiControllerBase
     {
+        [OutputCache(Duration = 10, Tags = ["Products"])]
         [HttpGet("paged")]
         [ProducesResponseType(typeof(ApiRespone<IReadOnlyList<GetAllProductsResponse>>), StatusCodes.Status200OK)]
         public async Task<ActionResult<ApiRespone<IReadOnlyList<GetAllProductsResponse>>>> Paged([FromQuery]GetPagedProductsQuery query, CancellationToken ct = default)
-        {
+          {
             var result = await sender.Send(query, ct);
 
             if (result.IsFailure)

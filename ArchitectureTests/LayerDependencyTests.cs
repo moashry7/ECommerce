@@ -15,7 +15,8 @@ namespace ArchitectureTests
                 .HaveDependencyOn("ECommerce.Infrastructure")
                 .GetResult();
 
-            Assert.True(result.IsSuccessful);
+            Assert.True(result.IsSuccessful,
+                "Failing types: " + string.Join(", ", result.FailingTypeNames ?? []));
         }
 
         [Fact]
@@ -27,7 +28,8 @@ namespace ArchitectureTests
                 .HaveDependencyOn("ECommerce.UseCases")
                 .GetResult();
 
-            Assert.True(result.IsSuccessful);
+            Assert.True(result.IsSuccessful,
+                "Failing types: " + string.Join(", ", result.FailingTypeNames ?? []));
         }
 
         [Fact]
@@ -36,10 +38,11 @@ namespace ArchitectureTests
             var result = Types
                 .InAssembly(typeof(ECommerce.Domain.Entities.Product).Assembly)
                 .ShouldNot()
-                .HaveDependencyOn("ECommerce.WebAPI")
+                .HaveDependencyOn("ECommerce.API")
                 .GetResult();
 
-            Assert.True(result.IsSuccessful);
+            Assert.True(result.IsSuccessful,
+                "Failing types: " + string.Join(", ", result.FailingTypeNames ?? []));
         }
 
         [Fact]
@@ -51,7 +54,8 @@ namespace ArchitectureTests
                 .HaveDependencyOn("ECommerce.Infrastructure")
                 .GetResult();
 
-            Assert.True(result.IsSuccessful);
+            Assert.True(result.IsSuccessful,
+                "Failing types: " + string.Join(", ", result.FailingTypeNames ?? []));
         }
 
         [Fact]
@@ -60,10 +64,11 @@ namespace ArchitectureTests
             var result = Types
                 .InAssembly(typeof(ECommerce.UseCases.DependencyInjection).Assembly)
                 .ShouldNot()
-                .HaveDependencyOn("ECommerce.WebAPI")
+                .HaveDependencyOn("ECommerce.API")
                 .GetResult();
 
-            Assert.True(result.IsSuccessful);
+            Assert.True(result.IsSuccessful,
+                "Failing types: " + string.Join(", ", result.FailingTypeNames ?? []));
         }
 
         [Fact]
@@ -72,10 +77,11 @@ namespace ArchitectureTests
             var result = Types
                 .InAssembly(typeof(ECommerce.Infrastructure.DependencyInjection).Assembly)
                 .ShouldNot()
-                .HaveDependencyOn("ECommerce.WebAPI")
+                .HaveDependencyOn("ECommerce.API")
                 .GetResult();
 
-            Assert.True(result.IsSuccessful);
+            Assert.True(result.IsSuccessful,
+                "Failing types: " + string.Join(", ", result.FailingTypeNames ?? []));
         }
 
 
@@ -88,7 +94,8 @@ namespace ArchitectureTests
                 .HaveDependencyOn("Microsoft.EntityFrameworkCore")
                 .GetResult();
 
-            Assert.True(result.IsSuccessful);
+            Assert.True(result.IsSuccessful,
+                "Failing types: " + string.Join(", ", result.FailingTypeNames ?? []));
         }
 
 
@@ -101,7 +108,8 @@ namespace ArchitectureTests
                 .HaveDependencyOn("Microsoft.AspNetCore")
                 .GetResult();
 
-            Assert.True(result.IsSuccessful);
+            Assert.True(result.IsSuccessful,
+                "Failing types: " + string.Join(", ", result.FailingTypeNames ?? []));
         }
 
 
@@ -114,7 +122,8 @@ namespace ArchitectureTests
                 .HaveDependencyOn("Microsoft.Extensions.DependencyInjection")
                 .GetResult();
 
-            Assert.True(result.IsSuccessful);
+            Assert.True(result.IsSuccessful,
+                "Failing types: " + string.Join(", ", result.FailingTypeNames ?? []));
         }
 
 
@@ -127,7 +136,8 @@ namespace ArchitectureTests
                 .HaveDependencyOn("Microsoft.Extensions.Logging")
                 .GetResult();
 
-            Assert.True(result.IsSuccessful);
+            Assert.True(result.IsSuccessful,
+                "Failing types: " + string.Join(", ", result.FailingTypeNames ?? []));
         }
 
 
@@ -140,7 +150,8 @@ namespace ArchitectureTests
                 .HaveDependencyOn("ECommerce.Infrastructure")
                 .GetResult();
 
-            Assert.True(result.IsSuccessful);
+            Assert.True(result.IsSuccessful,
+                "Failing types: " + string.Join(", ", result.FailingTypeNames ?? []));
         }
 
     }

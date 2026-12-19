@@ -1,4 +1,5 @@
 ﻿using Asp.Versioning;
+using ECommerce.API.Exceptions;
 using ECommerce.API.Extensions;
 using ECommerce.API.Middlewares;
 using System.Reflection;
@@ -40,6 +41,8 @@ namespace ECommerce.API
                 options.SubstituteApiVersionInUrl = true; // يستبدل {version} في الـ URL
             });
 
+            services.AddExceptionHandler<ValidationExceptionHandler>();
+            services.AddProblemDetails();
             return services;
         }
     }
