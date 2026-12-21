@@ -1,8 +1,5 @@
-﻿using ECommerce.Domain.Common;
+﻿using ECommerce.Domain.Shared;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace ECommerce.UseCases.Products.Commands.DeleteProduct
 {

@@ -1,5 +1,6 @@
 ﻿using ECommerce.Domain.Entities;
 using ECommerce.Domain.Repositories;
+using ECommerce.Domain.Shared;
 using MediatR;
 
 namespace ECommerce.UseCases.Brands.Commands.CreateBrand

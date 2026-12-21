@@ -1,6 +1,7 @@
-﻿using ECommerce.Domain.Common;
-using ECommerce.Domain.Entities;
+﻿using ECommerce.Domain.Entities;
+using ECommerce.Domain.Errors;
 using ECommerce.Domain.Repositories;
+using ECommerce.Domain.Shared;
 using ECommerce.UseCases.Types.Specifications;
 using MediatR;
 

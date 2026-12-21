@@ -1,5 +1,4 @@
-﻿
-using ECommerce.Domain.Common;
+﻿using ECommerce.Domain.Shared;
 using MediatR;
 
 namespace ECommerce.UseCases.Brands.Commands.UpdateBrand

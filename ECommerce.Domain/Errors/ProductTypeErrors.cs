@@ -1,4 +1,6 @@
-﻿namespace ECommerce.Domain.Common;
+﻿using ECommerce.Domain.Shared;
+
+namespace ECommerce.Domain.Errors;
 
 public static class ProductTypeErrors
 {

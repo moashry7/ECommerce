@@ -1,4 +1,6 @@
-﻿namespace ECommerce.Domain.Common
+﻿using ECommerce.Domain.Errors;
+
+namespace ECommerce.Domain.Shared
 {
     public sealed record Error(string Code, string Message, ErrorType Type)
     {

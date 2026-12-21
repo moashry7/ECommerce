@@ -1,4 +1,5 @@
-﻿using MediatR;
+﻿using ECommerce.Domain.Shared;
+using MediatR;
 
 namespace ECommerce.UseCases.Brands.Commands.CreateBrand
 {

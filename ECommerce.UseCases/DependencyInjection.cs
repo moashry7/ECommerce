@@ -1,13 +1,14 @@
-﻿using ECommerce.UseCases.Behaviors;
-using ECommerce.UseCases.Brands.Queries.GetAllBrands;
-using ECommerce.UseCases.Products.Queries.GetAllProducts;
+﻿using ECommerce.Domain.Repositories;
+using ECommerce.Infrastructure.Caching;
+using ECommerce.UseCases.Behaviors;
 using ECommerce.UseCases.Products.Queries.GetPagedProducts;
-using ECommerce.UseCases.Types.Queries.GetAllTypes;
 using FluentValidation;
 using Mapster;
 using MapsterMapper;
 using MediatR;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 
 namespace ECommerce.UseCases
 {
@@ -24,7 +25,17 @@ namespace ECommerce.UseCases
             services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly));
             services.AddValidatorsFromAssembly(typeof(GetPagedProductsQueryValidator).Assembly);
             services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+
+
+            
+
             return services;
         }
+
+      
+
     }
+
+
+    
 }

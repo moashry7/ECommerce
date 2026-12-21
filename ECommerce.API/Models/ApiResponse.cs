@@ -2,16 +2,16 @@
 
 namespace ECommerce.API.Models;
 
-public class ApiRespone<T>
+public class ApiResponse<T>
 {
     public bool Success { get; set; } = true;
     public string? Message { get; set; }
     public T? Data { get; set; }
     public ApiMeta Meta { get; set; } = new();
 
-    public static ApiRespone<T> Ok(T data, string traceId, string? message = null, PaginationMeta? pagination = null)
+    public static ApiResponse<T> Ok(T data, string traceId, string? message = null, PaginationMeta? pagination = null)
     {
-        return new ApiRespone<T>
+        return new ApiResponse<T>
         {
             Success = true,
             Data = data,

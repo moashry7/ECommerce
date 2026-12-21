@@ -1,7 +1,8 @@
 ﻿using Asp.Versioning;
 using ECommerce.API.Models;
-using ECommerce.Domain.Common;
+using ECommerce.Domain.Errors;
 using ECommerce.Domain.Repositories;
+using ECommerce.Domain.Shared;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ECommerce.API.Controllers
@@ -11,13 +12,13 @@ namespace ECommerce.API.Controllers
     [Route("api/v{version:apiVersion}/[controller]")]
     public class ApiControllerBase : ControllerBase
     {
-        protected ActionResult<ApiRespone<T>> Success<T>(
+        protected ActionResult<ApiResponse<T>> Success<T>(
             T data,
             string message
             , PaginationMeta? pagination = null) =>
-            Ok(ApiRespone<T>.Ok(data, HttpContext.TraceIdentifier, message, pagination));
+            Ok(ApiResponse<T>.Ok(data, HttpContext.TraceIdentifier, message, pagination));
 
-        protected ActionResult<ApiRespone<T>> FromResult<T>(
+        protected ActionResult<ApiResponse<T>> FromResult<T>(
             Result<T> result,
             string messageSuccess,
             PaginationMeta? pagination = null) =>
@@ -26,7 +27,7 @@ namespace ECommerce.API.Controllers
             : Success(result.Value, messageSuccess, pagination);
 
 
-        protected ActionResult<ApiRespone<IReadOnlyList<T>>> FromPagedResult<T>(
+        protected ActionResult<ApiResponse<IReadOnlyList<T>>> FromPagedResult<T>(
             Result<PagedResult<T>> result
             , int pageNumber,
             int pageSize,

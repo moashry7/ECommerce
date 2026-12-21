@@ -1,5 +1,5 @@
 ﻿using System.Reflection;
-using ECommerce.Domain.Common;
+using ECommerce.Domain.Shared;
 using ECommerce.Domain.Entities;
 
 namespace ArchitectureTests;

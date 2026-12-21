@@ -11,15 +11,15 @@ namespace ECommerce.API.Controllers
     public class BrandsController(ISender sender) : ApiControllerBase
     {
         [HttpGet]
-        [ProducesResponseType(typeof(ApiRespone<IReadOnlyList<GetAllProductsResponse>>), StatusCodes.Status200OK)]
-        public async Task<ActionResult<ApiRespone<IReadOnlyList<GetAllProductsResponse>>>> GetAll(CancellationToken ct = default)
+        [ProducesResponseType(typeof(ApiResponse<IReadOnlyList<GetAllProductsResponse>>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<ApiResponse<IReadOnlyList<GetAllProductsResponse>>>> GetAll(CancellationToken ct = default)
         {
             var result = await sender.Send(new GetAllBrandsQuery(), ct);
 
             if (result.IsFailure)
                 return Problem(result);
 
-            return Ok(ApiRespone<IReadOnlyList<GetAllBrandsResponse>>.Ok(result.Value, HttpContext.TraceIdentifier));
+            return Ok(ApiResponse<IReadOnlyList<GetAllBrandsResponse>>.Ok(result.Value, HttpContext.TraceIdentifier));
         }
     }
 }

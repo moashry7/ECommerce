@@ -15,8 +15,8 @@ namespace ECommerce.API.Controllers
     {
         [OutputCache(Duration = 10, Tags = ["Products"])]
         [HttpGet("paged")]
-        [ProducesResponseType(typeof(ApiRespone<IReadOnlyList<GetAllProductsResponse>>), StatusCodes.Status200OK)]
-        public async Task<ActionResult<ApiRespone<IReadOnlyList<GetAllProductsResponse>>>> Paged([FromQuery]GetPagedProductsQuery query, CancellationToken ct = default)
+        [ProducesResponseType(typeof(ApiResponse<IReadOnlyList<GetAllProductsResponse>>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<ApiResponse<IReadOnlyList<GetAllProductsResponse>>>> Paged([FromQuery]GetPagedProductsQuery query, CancellationToken ct = default)
           {
             var result = await sender.Send(query, ct);
 
@@ -27,22 +27,22 @@ namespace ECommerce.API.Controllers
         }
 
         [HttpGet("{id:guid}")]
-        [ProducesResponseType(typeof(ApiRespone<GetProductByIdResponse>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResponse<GetProductByIdResponse>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<ApiRespone<GetProductByIdResponse>>> GetById(Guid id, CancellationToken ct = default)
+        public async Task<ActionResult<ApiResponse<GetProductByIdResponse>>> GetById(Guid id, CancellationToken ct = default)
         {
             var result = await sender.Send(new GetProductByIdQuery(id), ct);
 
             if (result.IsFailure)
                 return Problem(result);
 
-            return Ok(ApiRespone<GetProductByIdResponse>.Ok(result.Value, HttpContext.TraceIdentifier));
+            return Ok(ApiResponse<GetProductByIdResponse>.Ok(result.Value, HttpContext.TraceIdentifier));
         }
 
         [HttpPost]
-        [ProducesResponseType(typeof(ApiRespone<Guid>), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(ApiResponse<Guid>), StatusCodes.Status201Created)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<ApiRespone<Guid>>> Create(CreateProductCommand command, CancellationToken ct = default)
+        public async Task<ActionResult<ApiResponse<Guid>>> Create(CreateProductCommand command, CancellationToken ct = default)
         {
             var result = await sender.Send(command, ct);
 
@@ -52,7 +52,7 @@ namespace ECommerce.API.Controllers
             return CreatedAtAction(
                 nameof(GetById),
                 new { id = result.Value },
-                ApiRespone<Guid>.Ok(result.Value, HttpContext.TraceIdentifier));
+                ApiResponse<Guid>.Ok(result.Value, HttpContext.TraceIdentifier));
         }
 
         [HttpPut("{id:guid}")]

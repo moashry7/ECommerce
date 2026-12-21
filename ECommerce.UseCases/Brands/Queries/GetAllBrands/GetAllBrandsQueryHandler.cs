@@ -1,5 +1,6 @@
 ﻿using ECommerce.Domain.Entities;
 using ECommerce.Domain.Repositories;
+using ECommerce.Domain.Shared;
 using ECommerce.UseCases.Brands.Dtos;
 using ECommerce.UseCases.Brands.Specifications;
 using MediatR;
