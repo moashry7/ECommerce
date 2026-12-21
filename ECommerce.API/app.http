@@ -1,0 +1,44 @@
+@host = http://localhost:5148/api/v1
+@buyer = 11111111-1111-1111-1111-111111111111
+@guest = 22222222-2222-2222-2222-222222222222
+@product = c1d2e3f4-a5b6-4789-8abc-123456789024
+
+### 1) Get
+GET {{host}}/basket
+X-Buyer-Id: {{buyer}}
+
+### 2) Add
+POST {{host}}/basket/items
+X-Buyer-Id: {{buyer}}
+Content-Type: application/json
+
+{ "productId": "{{product}}", "quantity": 2 }
+
+### 3) Update
+PUT {{host}}/basket/items/{{product}}
+X-Buyer-Id: {{buyer}}
+Content-Type: application/json
+
+{ "quantity": 5 }
+
+### 4) Remove
+DELETE {{host}}/basket/items/{{product}}
+X-Buyer-Id: {{buyer}}
+
+### 5) Clear
+DELETE {{host}}/basket
+X-Buyer-Id: {{buyer}}
+
+### 6) Add للـ guest
+POST {{host}}/basket/items
+X-Buyer-Id: {{guest}}
+Content-Type: application/json
+
+{ "productId": "{{product}}", "quantity": 1 }
+
+### 7) Merge
+POST {{host}}/basket/merge
+X-Buyer-Id: {{buyer}}
+Content-Type: application/json
+
+{ "anonymousBuyerId": "{{guest}}" }

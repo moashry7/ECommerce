@@ -1,6 +1,8 @@
-﻿using ECommerce.Infrastructure.Caching;
-using Microsoft.Extensions.Options;
+﻿using Microsoft.Extensions.Options;
 
+
+namespace ECommerce.Infrastructure.Caching
+{ 
 public sealed class CacheEntryPolicyValidator : IValidateOptions<CacheEntryPolicy>
 {
     public ValidateOptionsResult Validate(string? name, CacheEntryPolicy options)
@@ -23,4 +25,4 @@ public sealed class CacheEntryPolicyValidator : IValidateOptions<CacheEntryPolic
             ? ValidateOptionsResult.Fail(failures)
             : ValidateOptionsResult.Success;
     }
-}
+}}

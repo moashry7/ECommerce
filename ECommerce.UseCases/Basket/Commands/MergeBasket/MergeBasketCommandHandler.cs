@@ -4,7 +4,7 @@ using ECommerce.Domain.Shared;
 using ECommerce.UseCases.Basket.Dtos;
 using MediatR;
 
-namespace ECommerce.UseCases.Basket.Commands;
+namespace ECommerce.UseCases.Basket.Commands.MergeBasket;
 
 public sealed class MergeBasketCommandHandler(IBasketStore basketStore)
     : IRequestHandler<MergeBasketCommand, Result<GetBasketResponse>>

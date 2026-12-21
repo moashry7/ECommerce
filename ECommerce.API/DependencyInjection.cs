@@ -1,6 +1,7 @@
 ﻿using Asp.Versioning;
 using ECommerce.API.Exceptions;
 using ECommerce.API.Extensions;
+using ECommerce.API.Filters;
 using ECommerce.API.Middlewares;
 using System.Reflection;
 
@@ -14,7 +15,13 @@ namespace ECommerce.API
             services.AddProblemDetails();
 
             services.AddExceptionHandler<GlobalExceptionMiddleware>();
-            services.AddControllers();
+           
+            services.AddControllers(option=>
+            {
+                option.Filters.Add<AuditActionFilter>();
+            
+            });
+            
             services.AddApiRateLimiting();
             services.AddEndpointsApiExplorer();//If You Use Minimal API
 

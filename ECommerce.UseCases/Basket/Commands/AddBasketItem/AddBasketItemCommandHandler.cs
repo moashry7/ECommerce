@@ -6,7 +6,7 @@ using ECommerce.UseCases.Basket.Dtos;
 using ECommerce.UseCases.Products.Specifications;
 using MediatR;
 
-namespace ECommerce.UseCases.Basket.Commands;
+namespace ECommerce.UseCases.Basket.Commands.AddBasketItem;
 
 public sealed class AddBasketItemCommandHandler(
     IBasketStore basketStore,

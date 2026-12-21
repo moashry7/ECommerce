@@ -1,6 +1,4 @@
-﻿using ECommerce.Domain.Repositories;
-using ECommerce.Infrastructure.Caching;
-using ECommerce.UseCases.Behaviors;
+﻿using ECommerce.UseCases.Behaviors;
 using ECommerce.UseCases.Products.Queries.GetPagedProducts;
 using FluentValidation;
 using Mapster;

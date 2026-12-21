@@ -3,20 +3,20 @@ using ECommerce.Domain.Shared;
 using ECommerce.UseCases.Basket.Dtos;
 using MediatR;
 
-namespace ECommerce.UseCases.Basket.Commands;
+namespace ECommerce.UseCases.Basket.Commands.RemoveBasketItem;
 
-public sealed class UpdateBasketItemQuantityCommandHandler(IBasketStore basketStore)
-    : IRequestHandler<UpdateBasketItemQuantityCommand, Result<GetBasketResponse>>
+public sealed class RemoveBasketItemCommandHandler(IBasketStore basketStore)
+    : IRequestHandler<RemoveBasketItemCommand, Result<GetBasketResponse>>
 {
     public async Task<Result<GetBasketResponse>> Handle(
-        UpdateBasketItemQuantityCommand request,
+        RemoveBasketItemCommand request,
         CancellationToken cancellationToken)
     {
         var basket = await basketStore.GetOrCreateAsync(request.BuyerId, cancellationToken);
 
-        var updateResult = basket.UpdateItemQuantity(request.ProductId, request.Quantity);
-        if (updateResult.IsFailure)
-            return Result<GetBasketResponse>.Failure(updateResult.Error);
+        var removeResult = basket.RemoveItem(request.ProductId);
+        if (removeResult.IsFailure)
+            return Result<GetBasketResponse>.Failure(removeResult.Error);
 
         await basketStore.SaveAsync(basket, cancellationToken);
         return Result<GetBasketResponse>.Success(GetBasketResponse.From(basket));

@@ -3,7 +3,7 @@ using ECommerce.Domain.Shared;
 using ECommerce.UseCases.Basket.Dtos;
 using MediatR;
 
-namespace ECommerce.UseCases.Basket.Commands;
+namespace ECommerce.UseCases.Basket.Commands.ClearBasket;
 
 public sealed class ClearBasketCommandHandler(IBasketStore basketStore)
     : IRequestHandler<ClearBasketCommand, Result<GetBasketResponse>>

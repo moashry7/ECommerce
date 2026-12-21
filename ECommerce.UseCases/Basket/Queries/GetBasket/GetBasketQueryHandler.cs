@@ -1,7 +1,7 @@
 ﻿using ECommerce.Domain.Repositories;
 using ECommerce.Domain.Shared;
 using ECommerce.UseCases.Basket.Dtos;
-using ECommerce.UseCases.Basket.Queries;
+using ECommerce.UseCases.Basket.Queries.GetBasket;
 using MediatR;
 
 public sealed class GetBasketQueryHandler(IBasketStore basketStore)

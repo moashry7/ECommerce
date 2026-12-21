@@ -1,10 +1,13 @@
 ﻿using ECommerce.API.Controllers;
 using ECommerce.API.Extensions;
 using ECommerce.API.Models;
-using ECommerce.API.Requests;
+using ECommerce.API.Models.Requests;
 using ECommerce.UseCases.Basket.Commands;
+using ECommerce.UseCases.Basket.Commands.AddBasketItem;
+using ECommerce.UseCases.Basket.Commands.ClearBasket;
+using ECommerce.UseCases.Basket.Commands.UpdateBasketItemQuantity;
 using ECommerce.UseCases.Basket.Dtos;
-using ECommerce.UseCases.Basket.Queries;
+using ECommerce.UseCases.Basket.Queries.GetBasket;
 using ECommerce.UseCases.Messaging;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
