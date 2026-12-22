@@ -40,7 +40,7 @@ namespace ECommerce.Domain.Entities
             if(unitPrice<=0)
                 return Result<BasketItem>.Failure(BasketErrors.InvalidUnitPrice);
 
-            if(quantity is <MinQuantity or MaxQuantity)
+            if (quantity is < MinQuantity or > MaxQuantity)
                 return Result<BasketItem>.Failure(BasketErrors.InvalidQuantity);
 
 
