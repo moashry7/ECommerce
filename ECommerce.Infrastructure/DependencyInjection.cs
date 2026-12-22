@@ -43,7 +43,7 @@ namespace ECommerce.Infrastructure
         private static void AddBasketCaching(IServiceCollection services, IConfiguration config)
         {
             services
-                .AddOptions<CacheEntryPolicy>("Basket")
+                .AddOptions<CacheEntryPolicy>("BasketEntity")
                 .Bind(config.GetSection("CachedAggregates:Basket"))
                 .ValidateOnStart();
 
