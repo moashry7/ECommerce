@@ -1,8 +1,8 @@
-<Solution>
+﻿<Solution>
   <Folder Name="/src/">
     <Project Path="ECommerce.API/ECommerce.API.csproj" />
     <Project Path="ECommerce.Domain/ECommerce.Domain.csproj" Id="f560759c-caf4-48e5-ad6d-4ecc624b3a68" />
-    <Project Path="ECommerce.Infurstructure/ECommerce.Infrastructure.csproj" Id="dad45667-dd7f-4b24-8786-22ca7aa24e20" />
+    <Project Path="ECommerce.Infrastructure/ECommerce.Infrastructure.csproj" Id="dad45667-dd7f-4b24-8786-22ca7aa24e20" />
     <Project Path="ECommerce.UseCases/ECommerce.UseCases.csproj" Id="74471335-9f65-4bd0-a86a-77a0c1cd33a5" />
   </Folder>
   <Folder Name="/test/">
