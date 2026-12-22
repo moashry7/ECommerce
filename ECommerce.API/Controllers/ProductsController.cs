@@ -13,7 +13,7 @@ namespace ECommerce.API.Controllers
 {
     public class ProductsController(ISender sender) : ApiControllerBase
     {
-        [OutputCache(Duration = 10, Tags = ["Products"])]
+        [OutputCache(PolicyName = "Products")]
         [HttpGet("paged")]
         [ProducesResponseType(typeof(ApiResponse<IReadOnlyList<GetAllProductsResponse>>), StatusCodes.Status200OK)]
         public async Task<ActionResult<ApiResponse<IReadOnlyList<GetAllProductsResponse>>>> Paged([FromQuery]GetPagedProductsQuery query, CancellationToken ct = default)
