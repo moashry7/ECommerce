@@ -1,6 +1,5 @@
 ﻿using ECommerce.Domain.Entities;
 using ECommerce.Domain.Repositories;
-using MediatR;
 
 namespace ECommerce.Infrastructure.Caching
 {
@@ -32,6 +31,6 @@ namespace ECommerce.Infrastructure.Caching
 
 
 
-        private static string BuildCacheKey(Guid buyerId) => $"Basket {buyerId}";
+        private static string BuildCacheKey(Guid buyerId) => $"basket:{buyerId}";
     }
 }
