@@ -30,11 +30,11 @@ namespace ECommerce.Infrastructure.Caching
 
                                      return new CacheEnvelope<T> { Payload = value, CreateAtUtc = utcNow, LastAccessUtc = utcNow };
                                  },
-                                 createCacheEntryOptionsForNewEnvelope(),
+                                 CreateEntryOptionsForNewEnvelope(),
                                  cancellationToken: ct
                                  );
 
-            await RefershExpirationIfNeedAsycn(key, envelope, ct);
+            await RefreshExpirationIfNeededAsync(key, envelope, ct);
             return envelope.Payload;
         }
 
@@ -58,8 +58,8 @@ namespace ECommerce.Infrastructure.Caching
 
 
         #region Helper
-
-        private async Task RefershExpirationIfNeedAsycn(string key, CacheEnvelope<T> envelope, CancellationToken ct)
+                           
+        private async Task RefreshExpirationIfNeededAsync(string key, CacheEnvelope<T> envelope, CancellationToken ct)
         {
             var utc = DateTime.UtcNow;
             var age = utc - envelope.LastAccessUtc;
@@ -93,7 +93,7 @@ namespace ECommerce.Infrastructure.Caching
             await cache.SetAsync(key, refershed, CreateEntryOptions(expiration.Value), cancellationToken: ct);
         }
 
-        private HybridCacheEntryOptions createCacheEntryOptionsForNewEnvelope()
+        private HybridCacheEntryOptions CreateEntryOptionsForNewEnvelope()
         {
             var utcNow = DateTime.UtcNow;
 
@@ -136,8 +136,7 @@ namespace ECommerce.Infrastructure.Caching
                 return null;
 
 
-            return absoluteRemaning >= slidingRemaning ? absoluteRemaning : slidingRemaning;
-
+            return absoluteRemaning <= slidingRemaning ? absoluteRemaning : slidingRemaning;
         }
 
 
