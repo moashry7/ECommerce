@@ -48,12 +48,16 @@ public sealed class IdentityService(UserManager<ApplicationUser> userManager) : 
         CancellationToken cancellationToken = default)
     {
         var user = await userManager.FindByEmailAsync(email);
-        if (user is null)
+        if (user is null || await userManager.IsLockedOutAsync(user))
             return Result<AuthUserSnapshot>.Failure(IdentityErrors.InvalidCredentials);
 
-        var isValid = await userManager.CheckPasswordAsync(user, password);
-        if (!isValid)
+        if (!await userManager.CheckPasswordAsync(user, password))
+        {
+            await userManager.AccessFailedAsync(user);
             return Result<AuthUserSnapshot>.Failure(IdentityErrors.InvalidCredentials);
+        }
+
+        await userManager.ResetAccessFailedCountAsync(user);
 
         if (!user.EmailConfirmed)
             return Result<AuthUserSnapshot>.Failure(IdentityErrors.EmailNotConfirmed);

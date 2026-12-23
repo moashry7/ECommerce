@@ -55,6 +55,11 @@ namespace ECommerce.Infrastructure
             services.AddScoped<ITypeQueryService, TypeQueryService>();
 
             services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
+            services.AddScoped<IIdentityService, IdentityService>();
+            services.AddScoped<IRefreshTokenService, RefreshTokenService>();
+            services.Configure<EmailVerificationSettings>(config.GetSection("EmailVerification"));
+            services.AddScoped<IEmailVerificationCodeStore, HybridEmailVerificationCodeStore>();
+            services.AddScoped<IEmailSender, NoOpEmailSender>();
 
 
             AddBasketCaching(services, config);
