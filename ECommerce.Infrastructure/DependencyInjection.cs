@@ -7,6 +7,7 @@ using ECommerce.Infrastructure.Persistence.Queries;
 using ECommerce.Infrastructure.Persistence.Seeding;
 using ECommerce.Infrastructure.Repositories;
 using ECommerce.UseCases.Brands;
+using ECommerce.UseCases.Common.Interfaces;
 using ECommerce.UseCases.Common.Settings;
 using ECommerce.UseCases.Products;
 using ECommerce.UseCases.Types;
@@ -53,6 +54,7 @@ namespace ECommerce.Infrastructure
             services.AddScoped<IBrandQueryService, BrandQueryService>();
             services.AddScoped<ITypeQueryService, TypeQueryService>();
 
+            services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 
 
             AddBasketCaching(services, config);

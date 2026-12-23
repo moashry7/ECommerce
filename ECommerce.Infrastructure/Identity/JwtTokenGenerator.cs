@@ -27,7 +27,7 @@ public sealed class JwtTokenGenerator(IOptions<JwtSettings> settings) : IJwtToke
             new(ClaimTypes.NameIdentifier, userId.ToString()),
             new(JwtRegisteredClaimNames.Email, email),
             new(ClaimTypes.Email, email),
-            new(JwtRegisteredClaimNames.Exp, expiresAt.ToString())
+            new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
         };
 
         if (!string.IsNullOrWhiteSpace(displayName))
