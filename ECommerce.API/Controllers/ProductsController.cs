@@ -13,13 +13,17 @@ using Microsoft.AspNetCore.OutputCaching;
 
 namespace ECommerce.API.Controllers
 {
-    public class ProductsController(ISender sender) : ApiControllerBase
+    public class ProductsController(ISender sender, IOutputCacheStore cache) : ApiControllerBase
     {
+        private const string AdminRoles = $"{Roles.SuperAdmin},{Roles.Admin}";
+        private const string CacheTag = "products";
+
         [OutputCache(PolicyName = "Products")]
         [HttpGet("paged")]
         [ProducesResponseType(typeof(ApiResponse<IReadOnlyList<GetAllProductsResponse>>), StatusCodes.Status200OK)]
-        public async Task<ActionResult<ApiResponse<IReadOnlyList<GetAllProductsResponse>>>> Paged([FromQuery]GetPagedProductsQuery query, CancellationToken ct = default)
-          {
+        public async Task<ActionResult<ApiResponse<IReadOnlyList<GetAllProductsResponse>>>> Paged(
+            [FromQuery] GetPagedProductsQuery query, CancellationToken ct = default)
+        {
             var result = await sender.Send(query, ct);
 
             if (result.IsFailure)
@@ -27,11 +31,12 @@ namespace ECommerce.API.Controllers
 
             return FromPagedResult(result, query.PageNumber, query.PageSize, "Paged products retrieved successfully.");
         }
-        [Authorize(Roles = $"{Roles.SuperAdmin},{Roles.Admin}")]
+
         [HttpGet("{id:guid}")]
         [ProducesResponseType(typeof(ApiResponse<GetProductByIdResponse>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<ApiResponse<GetProductByIdResponse>>> GetById(Guid id, CancellationToken ct = default)
+        public async Task<ActionResult<ApiResponse<GetProductByIdResponse>>> GetById(
+            Guid id, CancellationToken ct = default)
         {
             var result = await sender.Send(new GetProductByIdQuery(id), ct);
 
@@ -41,16 +46,19 @@ namespace ECommerce.API.Controllers
             return Ok(ApiResponse<GetProductByIdResponse>.Ok(result.Value, HttpContext.TraceIdentifier));
         }
 
-        [Authorize(Roles = $"{Roles.SuperAdmin},{Roles.Admin}")]
+        [Authorize(Roles = AdminRoles)]
         [HttpPost]
         [ProducesResponseType(typeof(ApiResponse<Guid>), StatusCodes.Status201Created)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<ApiResponse<Guid>>> Create(CreateProductCommand command, CancellationToken ct = default)
+        public async Task<ActionResult<ApiResponse<Guid>>> Create(
+            CreateProductCommand command, CancellationToken ct = default)
         {
             var result = await sender.Send(command, ct);
 
             if (result.IsFailure)
                 return Problem(result);
+
+            await cache.EvictByTagAsync(CacheTag, ct);
 
             return CreatedAtAction(
                 nameof(GetById),
@@ -58,22 +66,25 @@ namespace ECommerce.API.Controllers
                 ApiResponse<Guid>.Ok(result.Value, HttpContext.TraceIdentifier));
         }
 
-        [Authorize(Roles = $"{Roles.SuperAdmin},{Roles.Admin}")]
+        [Authorize(Roles = AdminRoles)]
         [HttpPut("{id:guid}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> Update(Guid id, UpdateProductCommand command, CancellationToken ct = default)
+        public async Task<IActionResult> Update(
+            Guid id, UpdateProductCommand command, CancellationToken ct = default)
         {
             var result = await sender.Send(command with { Id = id }, ct);
 
             if (result.IsFailure)
                 return Problem(result);
 
+            await cache.EvictByTagAsync(CacheTag, ct);
+
             return NoContent();
         }
 
-        [Authorize(Roles = $"{Roles.SuperAdmin},{Roles.Admin}")]
+        [Authorize(Roles = AdminRoles)]
         [HttpDelete("{id:guid}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
@@ -83,6 +94,8 @@ namespace ECommerce.API.Controllers
 
             if (result.IsFailure)
                 return Problem(result);
+
+            await cache.EvictByTagAsync(CacheTag, ct);
 
             return NoContent();
         }

@@ -25,7 +25,7 @@ try
         option.AddPolicy("Products", policy =>
         {
             policy.Expire(TimeSpan.FromMinutes(1))
-                .SetVaryByQuery("pageSize", "pageNumber");
+                  .Tag("products");
         });
     });
     builder.Services.AddPresentation(builder.Configuration);
@@ -59,7 +59,7 @@ try
 
         var dbSeed = scope.ServiceProvider.GetRequiredService<DataBaseSeeder>();
         var dbContext = scope.ServiceProvider.GetRequiredService<StoreDbContext>();
-       
+
         var identityDb = scope.ServiceProvider.GetRequiredService<IdentityStoreDbContext>();
         await identityDb.Database.MigrateAsync();
         await dbContext.Database.MigrateAsync();
@@ -67,8 +67,8 @@ try
     }
 
     // app.UseHttpsRedirection();   // لو محتاجه
-    app.UseAuthentication();     
-    app.UseAuthorization();      
+    app.UseAuthentication();
+    app.UseAuthorization();
 
     app.MapControllers();
 
