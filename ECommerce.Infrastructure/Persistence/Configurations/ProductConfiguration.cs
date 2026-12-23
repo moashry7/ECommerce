@@ -8,6 +8,7 @@ namespace ECommerce.Infrastructure.Persistence.Configurations
     {
         public void Configure(EntityTypeBuilder<Product> builder)
         {
+            BaseEntityConfiguration.Configure(builder);
 
             builder.Property(p => p.Name)
                 .IsRequired()

@@ -1,5 +1,6 @@
 using ECommerce.API;
 using ECommerce.Infrastructure;
+using ECommerce.Infrastructure.Identity;
 using ECommerce.Infrastructure.Persistence.DbContexts;
 using ECommerce.Infrastructure.Persistence.Seeding;
 using ECommerce.UseCases;
@@ -58,7 +59,9 @@ try
 
         var dbSeed = scope.ServiceProvider.GetRequiredService<DataBaseSeeder>();
         var dbContext = scope.ServiceProvider.GetRequiredService<StoreDbContext>();
-
+       
+        var identityDb = scope.ServiceProvider.GetRequiredService<IdentityStoreDbContext>();
+        await identityDb.Database.MigrateAsync();
         await dbContext.Database.MigrateAsync();
         await dbSeed.SeedAll();
     }
@@ -74,6 +77,7 @@ try
 catch (Exception ex)
 {
     Log.Fatal(ex, "Application terminated unexpectedly");
+
 }
 finally
 {

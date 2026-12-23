@@ -20,7 +20,6 @@ namespace ECommerce.API
 
             services.AddProblemDetails();
 
-            services.AddExceptionHandler<GlobalExceptionMiddleware>();
            
             services.AddControllers(option=>
             {
@@ -55,6 +54,7 @@ namespace ECommerce.API
             });
 
             services.AddExceptionHandler<ValidationExceptionHandler>();
+            services.AddExceptionHandler<GlobalExceptionMiddleware>();
             services.AddProblemDetails();
             
             services.AddIdentity<ApplicationUser, ApplicationRole>(options => 

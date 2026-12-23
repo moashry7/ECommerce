@@ -9,6 +9,7 @@ namespace ECommerce.Infrastructure.Persistence.Configurations
     {
         public void Configure(EntityTypeBuilder<ProductType> builder)
         {
+            BaseEntityConfiguration.Configure(builder);
             builder.Property(b => b.Name)
                    .IsRequired()
                    .HasMaxLength(200);

@@ -1,10 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace ECommerce.UseCases.Common.Models;
 
-namespace ECommerce.UseCases.Common.Models
-{
-    internal class AuthUserSnapshot
-    {
-    }
-}
+public sealed record AuthUserSnapshot(Guid UserId, string Email, string? DisplayName);
