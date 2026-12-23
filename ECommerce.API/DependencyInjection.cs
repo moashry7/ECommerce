@@ -3,13 +3,19 @@ using ECommerce.API.Exceptions;
 using ECommerce.API.Extensions;
 using ECommerce.API.Filters;
 using ECommerce.API.Middlewares;
+using ECommerce.Infrastructure.Identity;
+using ECommerce.UseCases.Common.Settings;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.IdentityModel.Tokens;
 using System.Reflection;
+using System.Text;
 
 namespace ECommerce.API
 {
     public static class DependencyInjection
     {
-        public static IServiceCollection AddPresentation(this IServiceCollection services)
+        public static IServiceCollection AddPresentation(this IServiceCollection services,IConfiguration config)
         {
 
             services.AddProblemDetails();
@@ -50,6 +56,44 @@ namespace ECommerce.API
 
             services.AddExceptionHandler<ValidationExceptionHandler>();
             services.AddProblemDetails();
+            
+            services.AddIdentity<ApplicationUser, ApplicationRole>(options => 
+            {
+                options.Password.RequiredLength = 8;
+
+                options.User.RequireUniqueEmail = true;
+            })
+                    .AddEntityFrameworkStores<IdentityStoreDbContext>()
+                    .AddDefaultTokenProviders();
+
+            var jwtSettings = config.GetSection(JwtSettings.SectionName).Get<JwtSettings>()
+          ?? throw new InvalidOperationException($"Configuration section '{JwtSettings.SectionName}' is missing.");
+
+
+            services
+          .AddAuthentication(options =>
+          {
+              options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+              options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+          })
+          .AddJwtBearer(options =>
+          {
+              options.TokenValidationParameters = new TokenValidationParameters
+              {
+                  ValidateIssuer = true,
+                  ValidIssuer = jwtSettings.Issuer,
+                  ValidateAudience = true,
+                  ValidAudience = jwtSettings.Audience,
+                  ValidateIssuerSigningKey = true,
+                  IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Secret)),
+                  ValidateLifetime = true,
+                  ClockSkew = TimeSpan.Zero
+              };
+          });
+
+            services.AddAuthorization();
+
+
             return services;
         }
     }

@@ -10,11 +10,17 @@ namespace ECommerce.Infrastructure.Persistence.DbContexts
         public DbSet<Product> Products => Set<Product>();
         public DbSet<ProductBrand> Brands => Set<ProductBrand>();
         public DbSet<ProductType> Types => Set<ProductType>();
+        public DbSet<UserAddress> UserAddresses => Set<UserAddress>();
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
-            builder.ApplyConfigurationsFromAssembly(typeof(StoreDbContext).Assembly);
+            builder.ApplyConfigurationsFromAssembly(
+           typeof(StoreDbContext).Assembly,
+           type => type.Namespace == "ECommerce.Infrastructure.Persistence.Configurations");
+
             base.OnModelCreating(builder);
+
+
 
         }
     }

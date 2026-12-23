@@ -1,11 +1,13 @@
 ﻿using ECommerce.Domain.Repositories;
 using ECommerce.Infrastructure.Caching;
+using ECommerce.Infrastructure.Identity;
 using ECommerce.Infrastructure.Persistence.DbContexts;
 using ECommerce.Infrastructure.Persistence.Interceptors;
 using ECommerce.Infrastructure.Persistence.Queries;
 using ECommerce.Infrastructure.Persistence.Seeding;
 using ECommerce.Infrastructure.Repositories;
 using ECommerce.UseCases.Brands;
+using ECommerce.UseCases.Common.Settings;
 using ECommerce.UseCases.Products;
 using ECommerce.UseCases.Types;
 using Microsoft.EntityFrameworkCore;
@@ -21,19 +23,37 @@ namespace ECommerce.Infrastructure
         {
             services.AddDbContext<StoreDbContext>(options =>
             {
-                options.UseSqlServer(config.GetConnectionString("DefaultConnection"))
+                options.UseSqlServer(config.GetConnectionString("DefaultConnection"), sql =>
+                        sql.MigrationsHistoryTable("__ApplicationMigrationsHistory", "app"))
                 .EnableSensitiveDataLogging();
             });
+
+
+            
+
+            services.AddDbContext<IdentityStoreDbContext>(options =>
+            {
+                options.UseSqlServer(config.GetConnectionString("DefaultConnection"), sql =>
+                        sql.MigrationsHistoryTable("__IdentityMigrationsHistory", "app"))
+                .EnableSensitiveDataLogging();
+            });
+
+            services.Configure<JwtSettings>(config.GetSection(JwtSettings.SectionName));
+
+
             services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
             services.AddScoped(typeof(IReadRepository<>), typeof(Repository<>));
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<IDataSeeder, ProductBrandSeeder>();
             services.AddScoped<IDataSeeder, ProductTypeSeeder>();
+            services.AddScoped<IDataSeeder, IdentitySeeder>();
             services.AddScoped<ISoftDeletInterceptor, SoftDeletInterceptor>();
             services.AddScoped<DataBaseSeeder>();
             services.AddScoped<IProductQueryService, ProductQueryService>();
             services.AddScoped<IBrandQueryService, BrandQueryService>();
             services.AddScoped<ITypeQueryService, TypeQueryService>();
+
+
 
             AddBasketCaching(services, config);
             

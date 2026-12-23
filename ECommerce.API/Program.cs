@@ -1,4 +1,3 @@
-using Asp.Versioning;
 using ECommerce.API;
 using ECommerce.Infrastructure;
 using ECommerce.Infrastructure.Persistence.DbContexts;
@@ -6,8 +5,6 @@ using ECommerce.Infrastructure.Persistence.Seeding;
 using ECommerce.UseCases;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
-// ضيف الـ using بتوع StoreDbContext و DatabaseSeeder و AddPresentation/AddInfrastructure/AddApplication
-// حسب الـ namespaces عندك (Ctrl+. في Visual Studio)
 
 Log.Logger = new LoggerConfiguration()
     .WriteTo.Console()
@@ -30,7 +27,7 @@ try
                 .SetVaryByQuery("pageSize", "pageNumber");
         });
     });
-    builder.Services.AddPresentation();
+    builder.Services.AddPresentation(builder.Configuration);
     builder.Services.AddInfrastructure(builder.Configuration);
     builder.Services.AddApplication();
 
@@ -41,6 +38,7 @@ try
     app.UseExceptionHandler();
 
     app.UseOutputCache();
+
 
     if (app.Environment.IsDevelopment())
     {
@@ -66,8 +64,8 @@ try
     }
 
     // app.UseHttpsRedirection();   // لو محتاجه
-    // app.UseAuthentication();     // لو فيه auth
-    // app.UseAuthorization();      // لازم قبل MapControllers
+    app.UseAuthentication();     
+    app.UseAuthorization();      
 
     app.MapControllers();
 
