@@ -1,4 +1,5 @@
 ﻿using ECommerce.API.Models;
+using ECommerce.Domain.Constants;
 using ECommerce.UseCases.Products.Commands.CreateProduct;
 using ECommerce.UseCases.Products.Commands.DeleteProduct;
 using ECommerce.UseCases.Products.Commands.UpdateProduct;
@@ -6,6 +7,7 @@ using ECommerce.UseCases.Products.Dtos;
 using ECommerce.UseCases.Products.Queries;
 using ECommerce.UseCases.Products.Queries.GetPagedProducts;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OutputCaching;
 
@@ -25,7 +27,7 @@ namespace ECommerce.API.Controllers
 
             return FromPagedResult(result, query.PageNumber, query.PageSize, "Paged products retrieved successfully.");
         }
-
+        [Authorize(Roles = $"{Roles.SuperAdmin},{Roles.Admin}")]
         [HttpGet("{id:guid}")]
         [ProducesResponseType(typeof(ApiResponse<GetProductByIdResponse>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
@@ -39,6 +41,7 @@ namespace ECommerce.API.Controllers
             return Ok(ApiResponse<GetProductByIdResponse>.Ok(result.Value, HttpContext.TraceIdentifier));
         }
 
+        [Authorize(Roles = $"{Roles.SuperAdmin},{Roles.Admin}")]
         [HttpPost]
         [ProducesResponseType(typeof(ApiResponse<Guid>), StatusCodes.Status201Created)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
@@ -55,6 +58,7 @@ namespace ECommerce.API.Controllers
                 ApiResponse<Guid>.Ok(result.Value, HttpContext.TraceIdentifier));
         }
 
+        [Authorize(Roles = $"{Roles.SuperAdmin},{Roles.Admin}")]
         [HttpPut("{id:guid}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
@@ -69,6 +73,7 @@ namespace ECommerce.API.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = $"{Roles.SuperAdmin},{Roles.Admin}")]
         [HttpDelete("{id:guid}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
