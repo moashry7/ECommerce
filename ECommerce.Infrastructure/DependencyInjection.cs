@@ -1,6 +1,7 @@
 ﻿using ECommerce.Domain.Repositories;
 using ECommerce.Infrastructure.Caching;
 using ECommerce.Infrastructure.Identity;
+using ECommerce.Infrastructure.Payments;
 using ECommerce.Infrastructure.Persistence.DbContexts;
 using ECommerce.Infrastructure.Persistence.Interceptors;
 using ECommerce.Infrastructure.Persistence.Queries;
@@ -64,6 +65,8 @@ namespace ECommerce.Infrastructure
             services.AddScoped<IAuditInterceptor, AuditInterceptor>();
             services.AddHttpContextAccessor();
             services.AddScoped<ICurrentUserService, CurrentUserService>();
+            services.Configure<StripeSettings>(config.GetSection(StripeSettings.SectionName));
+            services.AddScoped<IPaymentService, StripePaymentService>();
 
             AddBasketCaching(services, config);
             

@@ -1,6 +1,7 @@
 using ECommerce.API.Models;
 using ECommerce.UseCases.Orders.Commands.CancelOrder;
 using ECommerce.UseCases.Orders.Commands.CreateOrder;
+using ECommerce.UseCases.Orders.Commands.CreateOrderPayment;
 using ECommerce.UseCases.Orders.Dtos;
 using ECommerce.UseCases.Orders.Queries.GetMyOrders;
 using ECommerce.UseCases.Orders.Queries.GetOrderById;
@@ -35,4 +36,8 @@ public class OrdersController(ISender sender) : ApiControllerBase
     [HttpPost("{id:guid}/cancel")]
     public async Task<ActionResult<ApiResponse<OrderResponse>>> Cancel(Guid id, CancellationToken ct)
         => FromResult(await sender.Send(new CancelOrderCommand(id), ct), "Order cancelled.");
+
+    [HttpPost("{id:guid}/pay")]
+    public async Task<ActionResult<ApiResponse<PaymentClientSecretResponse>>> Pay(Guid id, CancellationToken ct)
+        => FromResult(await sender.Send(new CreateOrderPaymentCommand(id), ct), "Payment intent created.");
 }
