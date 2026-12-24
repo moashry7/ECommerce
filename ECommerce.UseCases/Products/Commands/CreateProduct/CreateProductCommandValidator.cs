@@ -16,9 +16,12 @@ namespace ECommerce.UseCases.Products.Commands.CreateProduct
             RuleFor(x => x.Description)
                 .NotEmpty().WithMessage("Description is required.")
                 .MaximumLength(500).WithMessage("Description must not exceed 500 characters.");
-            RuleFor(x => x.PictureUrl)
-                .NotEmpty().WithMessage("PictureUrl is required.")
-                .MaximumLength(500).WithMessage("PictureUrl must not exceed 500 characters.");
+            RuleFor(x => x.Image)
+                .Cascade(CascadeMode.Stop)
+                .NotNull().WithMessage("Image is required.")
+                .Must(f => f.Length is > 0 and <= 2 * 1024 * 1024).WithMessage("Image must be up to 2 MB.")
+                .Must(f => f.ContentType is "image/jpeg" or "image/png" or "image/webp")
+                .WithMessage("Image must be jpg, png or webp.");
             RuleFor(x => x.Price)
                 .GreaterThan(0).WithMessage("Price must be greater than zero.");
             RuleFor(x => x.ProductBrandId)

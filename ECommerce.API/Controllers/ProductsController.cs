@@ -51,10 +51,11 @@ namespace ECommerce.API.Controllers
         [EnableRateLimiting(RateLimitingExtensions.WritesPolicy)]
         [Authorize(Roles = AdminRoles)]
         [HttpPost]
+        [Consumes("multipart/form-data")]
         [ProducesResponseType(typeof(ApiResponse<Guid>), StatusCodes.Status201Created)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
         public async Task<ActionResult<ApiResponse<Guid>>> Create(
-            CreateProductCommand command, CancellationToken ct = default)
+            [FromForm] CreateProductCommand command, CancellationToken ct = default)
         {
             var result = await sender.Send(command, ct);
 
