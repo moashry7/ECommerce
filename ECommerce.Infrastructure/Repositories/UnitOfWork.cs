@@ -6,27 +6,20 @@ using System.Collections.Concurrent;
 
 namespace ECommerce.Infrastructure.Repositories
 {
-    public class UnitOfWork(StoreDbContext dbContext, ISoftDeletInterceptor softDeletInterceptor) : IUnitOfWork
+    public class UnitOfWork(
+        StoreDbContext dbContext,
+        ISoftDeletInterceptor softDeletInterceptor,
+        IAuditInterceptor auditInterceptor) : IUnitOfWork
     {
         private readonly ConcurrentDictionary<Type, object> _repos = new();
+
         public IRepository<T> Repository<T>() where T : BaseEntity
-        {
-            var type = typeof(T);
-
-            if (_repos.TryGetValue(typeof(T), out var repo))
-                return (IRepository<T>)repo;
-
-            var newRepo = new Repository<T>(dbContext);
-
-            _repos.TryAdd(type, newRepo);
-
-            return newRepo;
-        }
-
+            => (IRepository<T>)_repos.GetOrAdd(typeof(T), _ => new Repository<T>(dbContext));
 
         public async Task<int> SaveChangesAsync(CancellationToken ct = default)
         {
             softDeletInterceptor.Apply(dbContext);
+            auditInterceptor.Apply(dbContext);
             return await dbContext.SaveChangesAsync(ct);
         }
     }
