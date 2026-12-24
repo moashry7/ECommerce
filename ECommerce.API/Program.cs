@@ -67,9 +67,11 @@ try
     }
 
     // app.UseHttpsRedirection();   // لو محتاجه
+    
     app.UseAuthentication();
+    app.UseRateLimiter();
     app.UseAuthorization();
-
+  
     app.MapControllers();
 
     await app.RunAsync();

@@ -1,4 +1,5 @@
-﻿using ECommerce.API.Models;
+﻿using ECommerce.API.Extensions;
+using ECommerce.API.Models;
 using ECommerce.Domain.Constants;
 using ECommerce.UseCases.Products.Commands.CreateProduct;
 using ECommerce.UseCases.Products.Commands.DeleteProduct;
@@ -10,6 +11,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OutputCaching;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace ECommerce.API.Controllers
 {
@@ -46,6 +48,7 @@ namespace ECommerce.API.Controllers
             return Ok(ApiResponse<GetProductByIdResponse>.Ok(result.Value, HttpContext.TraceIdentifier));
         }
 
+        [EnableRateLimiting(RateLimitingExtensions.WritesPolicy)]
         [Authorize(Roles = AdminRoles)]
         [HttpPost]
         [ProducesResponseType(typeof(ApiResponse<Guid>), StatusCodes.Status201Created)]
@@ -66,6 +69,7 @@ namespace ECommerce.API.Controllers
                 ApiResponse<Guid>.Ok(result.Value, HttpContext.TraceIdentifier));
         }
 
+        [EnableRateLimiting(RateLimitingExtensions.WritesPolicy)]
         [Authorize(Roles = AdminRoles)]
         [HttpPut("{id:guid}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
@@ -84,6 +88,7 @@ namespace ECommerce.API.Controllers
             return NoContent();
         }
 
+        [EnableRateLimiting(RateLimitingExtensions.WritesPolicy)]
         [Authorize(Roles = AdminRoles)]
         [HttpDelete("{id:guid}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]

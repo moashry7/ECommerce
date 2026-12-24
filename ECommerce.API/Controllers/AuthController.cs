@@ -1,3 +1,4 @@
+using ECommerce.API.Extensions;
 using ECommerce.API.Models;
 using ECommerce.UseCases.Identity.Commands.ConfirmEmail;
 using ECommerce.UseCases.Identity.Commands.Login;
@@ -7,9 +8,11 @@ using ECommerce.UseCases.Identity.Commands.Register;
 using ECommerce.UseCases.Identity.Dtos;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace ECommerce.API.Controllers;
 
+[EnableRateLimiting(RateLimitingExtensions.WritesPolicy)]
 public class AuthController(ISender sender) : ApiControllerBase
 {
     [HttpPost("register")]

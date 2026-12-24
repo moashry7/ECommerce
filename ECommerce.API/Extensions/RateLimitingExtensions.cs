@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using System.Security.Claims;
 using System.Threading.RateLimiting;
 
 namespace ECommerce.API.Extensions;
@@ -49,7 +50,8 @@ public static class RateLimitingExtensions
     }
 
     private static string GetClientKey(HttpContext context) =>
-        context.User.Identity?.Name
-        ?? context.Connection.RemoteIpAddress?.ToString()
-        ?? "unknown";
+    context.User.FindFirstValue(ClaimTypes.NameIdentifier)
+    ?? context.Connection.RemoteIpAddress?.ToString()
+    ?? "unknown";
+
 }
