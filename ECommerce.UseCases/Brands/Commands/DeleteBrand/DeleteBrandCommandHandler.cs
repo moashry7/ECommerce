@@ -9,6 +9,7 @@ namespace ECommerce.UseCases.Brands.Commands.DeleteBrand
 {
     public sealed class DeleteBrandCommandHandler(
      IRepository<ProductBrand> repository,
+     IRepository<Product> products,
      IUnitOfWork unitOfWork) : IRequestHandler<DeleteBrandCommand, Result>
     {
         public async Task<Result> Handle(DeleteBrandCommand command, CancellationToken ct)
@@ -18,6 +19,9 @@ namespace ECommerce.UseCases.Brands.Commands.DeleteBrand
 
             if (brand is null)
                 return Result.Failure(ProductBrandErrors.NotFound);
+
+            if (await products.AnyAsync(new ProductsByBrandSpecification(command.Id), ct))
+                return Result.Failure(ProductBrandErrors.HasProducts);
 
             repository.Delete(brand);
 

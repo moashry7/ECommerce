@@ -1,25 +1,52 @@
-﻿using ECommerce.API.Models;
+﻿using ECommerce.API.Extensions;
+using ECommerce.API.Models;
+using ECommerce.Domain.Constants;
+using ECommerce.UseCases.Brands.Commands.CreateBrand;
+using ECommerce.UseCases.Brands.Commands.DeleteBrand;
+using ECommerce.UseCases.Brands.Commands.UpdateBrand;
 using ECommerce.UseCases.Brands.Dtos;
 using ECommerce.UseCases.Brands.Queries.GetAllBrands;
-using ECommerce.UseCases.Products.Dtos;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OutputCaching;
+using Microsoft.AspNetCore.RateLimiting;
 
-namespace ECommerce.API.Controllers
+namespace ECommerce.API.Controllers;
+
+
+public class BrandsController(ISender sender, IOutputCacheStore cache) : ApiControllerBase
 {
+    private const string AdminRoles = $"{Roles.SuperAdmin},{Roles.Admin}";
 
-    public class BrandsController(ISender sender) : ApiControllerBase
+    [HttpGet]
+    public async Task<ActionResult<ApiResponse<IReadOnlyList<GetAllBrandsResponse>>>> GetAll(CancellationToken ct)
+        => FromResult(await sender.Send(new GetAllBrandsQuery(), ct), "Brands retrieved.");
+
+    [Authorize(Roles = AdminRoles)]
+    [EnableRateLimiting(RateLimitingExtensions.WritesPolicy)]
+    [HttpPost]
+    public async Task<ActionResult<ApiResponse<Guid>>> Create(NameRequest request, CancellationToken ct)
+        => FromResult(await sender.Send(new CreateBrandCommand(Guid.NewGuid(), request.Name), ct), "Brand created.");
+
+    [Authorize(Roles = AdminRoles)]
+    [EnableRateLimiting(RateLimitingExtensions.WritesPolicy)]
+    [HttpPut("{id:guid}")]
+    public async Task<IActionResult> Update(Guid id, NameRequest request, CancellationToken ct)
     {
-        [HttpGet]
-        [ProducesResponseType(typeof(ApiResponse<IReadOnlyList<GetAllProductsResponse>>), StatusCodes.Status200OK)]
-        public async Task<ActionResult<ApiResponse<IReadOnlyList<GetAllProductsResponse>>>> GetAll(CancellationToken ct = default)
-        {
-            var result = await sender.Send(new GetAllBrandsQuery(), ct);
+        var result = await sender.Send(new UpdateBrandCommand(id, request.Name), ct);
+        if (result.IsFailure) return Problem(result);
 
-            if (result.IsFailure)
-                return Problem(result);
+        await cache.EvictByTagAsync("products", ct);
+        return NoContent();
+    }
 
-            return Ok(ApiResponse<IReadOnlyList<GetAllBrandsResponse>>.Ok(result.Value, HttpContext.TraceIdentifier));
-        }
+    [Authorize(Roles = AdminRoles)]
+    [EnableRateLimiting(RateLimitingExtensions.WritesPolicy)]
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> Delete(Guid id, CancellationToken ct)
+    {
+        var result = await sender.Send(new DeleteBrandCommand(id), ct);
+        return result.IsFailure ? Problem(result) : NoContent();
     }
 }

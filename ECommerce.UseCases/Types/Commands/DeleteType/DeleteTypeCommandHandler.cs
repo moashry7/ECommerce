@@ -2,13 +2,16 @@
 using ECommerce.Domain.Errors;
 using ECommerce.Domain.Repositories;
 using ECommerce.Domain.Shared;
+using ECommerce.UseCases.Products.Specifications;
 using ECommerce.UseCases.Types.Specifications;
 using MediatR;
 
 namespace ECommerce.UseCases.Types.Commands.DeleteType
 {
     public sealed class DeleteTypeCommandHandler(
-        IRepository<ProductType> repository, IUnitOfWork unitOfWork)
+        IRepository<ProductType> repository,
+        IRepository<Product> products,
+        IUnitOfWork unitOfWork)
         : IRequestHandler<DeleteTypeCommand, Result>
     {
         public async Task<Result> Handle(DeleteTypeCommand request, CancellationToken cancellationToken)
@@ -17,6 +20,9 @@ namespace ECommerce.UseCases.Types.Commands.DeleteType
 
             if (type is null)
                 return Result.Failure(ProductTypeErrors.NotFound);
+
+            if (await products.AnyAsync(new ProductsByTypeSpecification(request.Id), cancellationToken))
+                return Result.Failure(ProductTypeErrors.HasProducts);
 
             repository.Delete(type);
 
