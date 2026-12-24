@@ -1,11 +1,10 @@
-﻿
-using ECommerce.Domain.Errors;
 using ECommerce.Domain.Shared;
 
 namespace ECommerce.Domain.Entities;
 
 public sealed class UserAddress : BaseEntity
 {
+    public const int MaxLabelLength = 64;
     public const int MaxNameLength = 100;
     public const int MaxPhoneLength = 32;
     public const int MaxCountryLength = 100;
@@ -18,6 +17,7 @@ public sealed class UserAddress : BaseEntity
     }
 
     public Guid UserId { get; private set; }
+    public string Label { get; private set; } = null!;
     public string RecipientFirstName { get; private set; } = null!;
     public string RecipientLastName { get; private set; } = null!;
     public string PhoneNumber { get; private set; } = null!;
@@ -25,11 +25,13 @@ public sealed class UserAddress : BaseEntity
     public string City { get; private set; } = null!;
     public string Street { get; private set; } = null!;
     public string PostalCode { get; private set; } = null!;
-    public bool IsDefault { get; private set; }
+    public bool IsDefaultShipping { get; private set; }
+    public bool IsDefaultBilling { get; private set; }
 
     public static Result<UserAddress> Create(
         Guid id,
         Guid userId,
+        string label,
         string recipientFirstName,
         string recipientLastName,
         string phoneNumber,
@@ -37,40 +39,35 @@ public sealed class UserAddress : BaseEntity
         string city,
         string street,
         string postalCode,
-        bool isDefault = false)
+        bool isDefaultShipping = false,
+        bool isDefaultBilling = false)
     {
         if (id == Guid.Empty)
-            return Result<UserAddress>.Failure(UserAddressErrors.InvalidId);
+            return Result<UserAddress>.Failure(Error.Validation("Address.InvalidId", "Address id is required."));
 
         if (userId == Guid.Empty)
-            return Result<UserAddress>.Failure(UserAddressErrors.InvalidUserId);
+            return Result<UserAddress>.Failure(Error.Validation("Address.InvalidUserId", "User id is required."));
 
-        if (string.IsNullOrWhiteSpace(recipientFirstName) ||
-            string.IsNullOrWhiteSpace(recipientLastName) ||
-            recipientFirstName.Trim().Length > MaxNameLength ||
-            recipientLastName.Trim().Length > MaxNameLength)
-            return Result<UserAddress>.Failure(UserAddressErrors.InvalidName);
+        if (string.IsNullOrWhiteSpace(label))
+            return Result<UserAddress>.Failure(Error.Validation("Address.InvalidLabel", "Label is required."));
 
-        if (string.IsNullOrWhiteSpace(phoneNumber) ||
-            phoneNumber.Trim().Length > MaxPhoneLength)
-            return Result<UserAddress>.Failure(UserAddressErrors.InvalidPhone);
+        if (string.IsNullOrWhiteSpace(recipientFirstName) || string.IsNullOrWhiteSpace(recipientLastName))
+            return Result<UserAddress>.Failure(Error.Validation("Address.InvalidName", "Recipient name is required."));
 
-        if (string.IsNullOrWhiteSpace(country) ||
-            string.IsNullOrWhiteSpace(city) ||
-            string.IsNullOrWhiteSpace(street) ||
-            country.Trim().Length > MaxCountryLength ||
-            city.Trim().Length > MaxCityLength ||
-            street.Trim().Length > MaxStreetLength)
-            return Result<UserAddress>.Failure(UserAddressErrors.InvalidLocation);
+        if (string.IsNullOrWhiteSpace(phoneNumber))
+            return Result<UserAddress>.Failure(Error.Validation("Address.InvalidPhone", "Phone number is required."));
 
-        if (string.IsNullOrWhiteSpace(postalCode) ||
-            postalCode.Trim().Length > MaxPostalCodeLength)
-            return Result<UserAddress>.Failure(UserAddressErrors.InvalidPostalCode);
+        if (string.IsNullOrWhiteSpace(country) || string.IsNullOrWhiteSpace(city) || string.IsNullOrWhiteSpace(street))
+            return Result<UserAddress>.Failure(Error.Validation("Address.InvalidLocation", "Country, city and street are required."));
+
+        if (string.IsNullOrWhiteSpace(postalCode))
+            return Result<UserAddress>.Failure(Error.Validation("Address.InvalidPostalCode", "Postal code is required."));
 
         return Result<UserAddress>.Success(new UserAddress
         {
             Id = id,
             UserId = userId,
+            Label = label.Trim(),
             RecipientFirstName = recipientFirstName.Trim(),
             RecipientLastName = recipientLastName.Trim(),
             PhoneNumber = phoneNumber.Trim(),
@@ -78,7 +75,8 @@ public sealed class UserAddress : BaseEntity
             City = city.Trim(),
             Street = street.Trim(),
             PostalCode = postalCode.Trim(),
-            IsDefault = isDefault,
+            IsDefaultShipping = isDefaultShipping,
+            IsDefaultBilling = isDefaultBilling,
             CreatedAt = DateTimeOffset.UtcNow
         });
     }

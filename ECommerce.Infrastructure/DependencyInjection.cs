@@ -61,6 +61,8 @@ namespace ECommerce.Infrastructure
             services.AddScoped<IEmailVerificationCodeStore, HybridEmailVerificationCodeStore>();
             services.AddScoped<IEmailSender, NoOpEmailSender>();
             services.AddScoped<IAuditInterceptor, AuditInterceptor>();
+            services.AddHttpContextAccessor();
+            services.AddScoped<ICurrentUserService, CurrentUserService>();
 
             AddBasketCaching(services, config);
             
