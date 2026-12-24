@@ -112,6 +112,27 @@ public sealed class StripePaymentService(
         }
     }
 
+    public async Task<Result> CancelPaymentIntentAsync(
+        string paymentIntentId,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(_settings.SecretKey))
+            return Result.Failure(OrderErrors.PaymentFailed);
+
+        StripeConfiguration.ApiKey = _settings.SecretKey;
+
+        try
+        {
+            await new PaymentIntentService().CancelAsync(paymentIntentId, cancellationToken: cancellationToken);
+            return Result.Success();
+        }
+        catch (StripeException ex)
+        {
+            logger.LogError(ex, "Stripe cancel failed for PaymentIntent {Id}", paymentIntentId);
+            return Result.Failure(OrderErrors.PaymentFailed);
+        }
+    }
+
     public async Task PaymentSucceeded(
         string paymentIntentId,
         CancellationToken cancellationToken = default)

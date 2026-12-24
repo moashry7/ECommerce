@@ -16,6 +16,10 @@ public interface IPaymentService
         Guid orderId,
         CancellationToken cancellationToken = default);
 
+    Task<Result> CancelPaymentIntentAsync(
+        string paymentIntentId,
+        CancellationToken cancellationToken = default);
+
     /// <summary>Verify Stripe-Signature and map to a typed webhook event.</summary>
     Result<StripeWebhookEvent> ParseWebhook(string jsonPayload, string stripeSignature);
 

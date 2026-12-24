@@ -62,7 +62,12 @@ namespace ECommerce.Infrastructure
             services.AddScoped<IRefreshTokenService, RefreshTokenService>();
             services.Configure<EmailVerificationSettings>(config.GetSection("EmailVerification"));
             services.AddScoped<IEmailVerificationCodeStore, HybridEmailVerificationCodeStore>();
-            services.AddScoped<IEmailSender, NoOpEmailSender>();
+            services.Configure<EmailSettings>(config.GetSection(EmailSettings.SectionName));
+            // No SMTP host configured (local development): print the email to the console instead.
+            if (string.IsNullOrWhiteSpace(config["Email:Host"]))
+                services.AddScoped<IEmailSender, NoOpEmailSender>();
+            else
+                services.AddScoped<IEmailSender, FluentEmailSender>();
             services.AddScoped<IAuditInterceptor, AuditInterceptor>();
             services.AddHttpContextAccessor();
             services.AddScoped<ICurrentUserService, CurrentUserService>();

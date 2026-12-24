@@ -12,7 +12,8 @@ namespace ECommerce.UseCases.Orders.Commands.CancelOrder;
 public sealed class CancelOrderCommandHandler(
     ICurrentUserService currentUser,
     IRepository<Order> orderRepository,
-    IUnitOfWork unitOfWork)
+    IUnitOfWork unitOfWork,
+    IPaymentService paymentService)
     : IRequestHandler<CancelOrderCommand, Result<OrderResponse>>
 {
     public async Task<Result<OrderResponse>> Handle(
@@ -32,6 +33,14 @@ public sealed class CancelOrderCommandHandler(
         var cancelResult = order.Cancel();
         if (cancelResult.IsFailure)
             return Result<OrderResponse>.Failure(cancelResult.Error);
+
+        // Cancel the charge first: if Stripe refuses, the order is not saved as cancelled.
+        if (!string.IsNullOrWhiteSpace(order.PaymentIntentId))
+        {
+            var intent = await paymentService.CancelPaymentIntentAsync(order.PaymentIntentId, cancellationToken);
+            if (intent.IsFailure)
+                return Result<OrderResponse>.Failure(intent.Error);
+        }
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 

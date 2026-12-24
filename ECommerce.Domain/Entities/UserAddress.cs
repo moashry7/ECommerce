@@ -28,6 +28,12 @@ public sealed class UserAddress : BaseEntity
     public bool IsDefaultShipping { get; private set; }
     public bool IsDefaultBilling { get; private set; }
 
+    public void ClearDefaults(bool shipping, bool billing)
+    {
+        if (shipping) IsDefaultShipping = false;
+        if (billing) IsDefaultBilling = false;
+    }
+
     public static Result<UserAddress> Create(
         Guid id,
         Guid userId,

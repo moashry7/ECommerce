@@ -4,6 +4,7 @@ using ECommerce.Domain.Repositories;
 using ECommerce.Domain.Shared;
 using ECommerce.UseCases.Common.Interfaces;
 using ECommerce.UseCases.Identity.Dtos;
+using ECommerce.UseCases.Identity.Specifications;
 using MediatR;
 
 namespace ECommerce.UseCases.Identity.Commands.AddUserAddress;
@@ -39,6 +40,13 @@ public sealed class AddUserAddressCommandHandler(
             return Result<UserAddressResponse>.Failure(createResult.Error);
 
         var address = createResult.Value;
+        // Only one default of each kind per user.
+        var currentDefaults = await addressRepository.ListAsync(
+            new DefaultAddressesSpecification(currentUser.UserId.Value), cancellationToken);
+
+        foreach (var existing in currentDefaults)
+            existing.ClearDefaults(request.IsDefaultShipping, request.IsDefaultBilling);
+
         addressRepository.Add(address);
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
