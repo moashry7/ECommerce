@@ -11,6 +11,7 @@ namespace ECommerce.Infrastructure.Persistence.DbContexts
         public DbSet<ProductBrand> Brands => Set<ProductBrand>();
         public DbSet<ProductType> Types => Set<ProductType>();
         public DbSet<UserAddress> UserAddresses => Set<UserAddress>();
+        public DbSet<DeliveryMethod> DeliveryMethods => Set<DeliveryMethod>();
 
         protected override void OnModelCreating(ModelBuilder builder)
         {

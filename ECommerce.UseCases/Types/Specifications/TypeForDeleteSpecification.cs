@@ -7,7 +7,7 @@ namespace ECommerce.UseCases.Types.Specifications
     {
         public TypeForDeleteSpecification(Guid id)
         {
-            Query.Where(t => t.Id == id);
+            Query.Where(t => t.Id == id).AsTracking();
         }   
     }
 }

@@ -7,7 +7,7 @@ namespace ECommerce.UseCases.Products.Specifications
     {
         public BrandForDeleteSpecification(Guid id)
         {
-            Query.Where(b => b.Id == id);
+            Query.Where(b => b.Id == id).AsTracking();
         }
     }
 }
