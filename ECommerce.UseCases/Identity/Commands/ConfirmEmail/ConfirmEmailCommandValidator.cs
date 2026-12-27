@@ -8,5 +8,6 @@ public sealed class ConfirmEmailCommandValidator : AbstractValidator<ConfirmEmai
     {
         RuleFor(x => x.Email).NotEmpty().EmailAddress();
         RuleFor(x => x.Code).NotEmpty().Length(6);
+        RuleFor(x => x.Password).NotEmpty();
     }
 }

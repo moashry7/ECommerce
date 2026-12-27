@@ -1,8 +1,8 @@
-using System.Security.Cryptography;
 using ECommerce.Domain.Errors;
 using ECommerce.Domain.Shared;
 using ECommerce.UseCases.Common.Interfaces;
 using MediatR;
+using System.Security.Cryptography;
 
 namespace ECommerce.UseCases.Identity.Commands.Register;
 
@@ -16,11 +16,16 @@ public sealed class RegisterCommandHandler(
     {
         var created = await identity.CreateUserAsync(command.Email, command.Password, command.DisplayName, ct);
 
-        // An unconfirmed account that registers again just gets a new code.
-        if (created.IsFailure &&
-            (created.Error != IdentityErrors.EmailAlreadyExists ||
-             await identity.IsEmailConfirmedAsync(command.Email, ct)))
-            return Result<string>.Failure(created.Error);
+        if (created.IsFailure)
+        {
+            if (created.Error != IdentityErrors.EmailAlreadyExists)
+                return Result<string>.Failure(created.Error);
+
+            // Fails for confirmed accounts; replaces the password for unconfirmed ones.
+            var reset = await identity.ResetUnconfirmedPasswordAsync(command.Email, command.Password, ct);
+            if (reset.IsFailure)
+                return Result<string>.Failure(reset.Error);
+        }
 
         var code = RandomNumberGenerator.GetInt32(100_000, 1_000_000).ToString();
         await codes.SaveAsync(command.Email, code, ct);

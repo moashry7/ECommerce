@@ -2,6 +2,7 @@
 using ECommerce.Domain.Errors;
 using ECommerce.Domain.Repositories;
 using ECommerce.Domain.Shared;
+using ECommerce.UseCases.Brands.Specifications;
 using ECommerce.UseCases.Products.Specifications;
 using MediatR;
 

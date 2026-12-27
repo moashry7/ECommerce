@@ -28,13 +28,13 @@ namespace ECommerce.API.Controllers
 
 
         protected ActionResult<ApiResponse<IReadOnlyList<T>>> FromPagedResult<T>(
-            Result<PagedResult<T>> result
-            , int pageNumber,
+            Result<PagedResult<T>> result,
             int pageSize,
+            int pageNumber,
             string messageSuccess) =>
             result.IsFailure
             ? Problem(result)
-            : Success(result.Value.Items, messageSuccess, new PaginationMeta(pageNumber, pageSize, result.Value.TotalCount));
+            : Success(result.Value.Items, messageSuccess, new PaginationMeta(pageSize, pageNumber, result.Value.TotalCount));
 
 
         protected ActionResult Problem(Result result)

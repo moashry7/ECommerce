@@ -3,7 +3,10 @@ using ECommerce.Domain.Errors;
 using ECommerce.Domain.Shared;
 using ECommerce.UseCases.Common.Interfaces;
 using ECommerce.UseCases.Common.Models;
+using MediatR;
 using Microsoft.AspNetCore.Identity;
+using System.Security.Principal;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace ECommerce.Infrastructure.Identity;
 
@@ -151,4 +154,32 @@ public sealed class IdentityService(UserManager<ApplicationUser> userManager) : 
         var roles = await userManager.GetRolesAsync(user);
         return [.. roles];
     }
+
+
+    public async Task<Result> ResetUnconfirmedPasswordAsync(
+        string email,
+        string password,
+        CancellationToken ct = default)
+    {
+        var user = await userManager.FindByEmailAsync(email);
+        if (user is null || user.EmailConfirmed)
+            return Result.Failure(IdentityErrors.EmailAlreadyExists);
+
+        var token = await userManager.GeneratePasswordResetTokenAsync(user);
+        var result = await userManager.ResetPasswordAsync(user, token, password);
+
+        return result.Succeeded
+            ? Result.Success()
+            : Result.Failure(IdentityErrors.CreateFailed(string.Join(" ", result.Errors.Select(e => e.Description))));
+    }
+
+    public async Task<bool> CheckPasswordAsync(
+        string email,
+        string password)
+    {
+        var user = await userManager.FindByEmailAsync(email);
+        return user is not null && await userManager.CheckPasswordAsync(user, password);
+    }
+
+
 }

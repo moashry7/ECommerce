@@ -3,18 +3,16 @@ using System.Security.Claims;
 
 namespace ECommerce.API.Filters;
 
-public class AuditActionFilter(ILogger<AuditActionFilter> logger) : IAsyncActionFilter
+public class AuditActionFilter(ILogger<AuditActionFilter> logger) : IAsyncAlwaysRunResultFilter
 {
-    public async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
+    public async Task OnResultExecutionAsync(ResultExecutingContext context, ResultExecutionDelegate next)
     {
-        var userId = context.HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-        var actionName = context.ActionDescriptor.DisplayName;
+        await next();
 
-        var executedContext = await next();
-
-        logger.LogInformation("User {UserId} executed {ActionName} With Status Code {StatusCode}",
-            userId,
-            actionName,
-            executedContext.HttpContext.Response.StatusCode);
+        logger.LogInformation(
+            "User {UserId} executed {ActionName} With Status Code {StatusCode}",
+            context.HttpContext.User.FindFirstValue(ClaimTypes.NameIdentifier),
+            context.ActionDescriptor.DisplayName,
+            context.HttpContext.Response.StatusCode);
     }
 }

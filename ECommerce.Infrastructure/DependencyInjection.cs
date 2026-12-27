@@ -24,23 +24,25 @@ namespace ECommerce.Infrastructure
     {
         public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration config)
         {
+            var isDevelopment = config["ASPNETCORE_ENVIRONMENT"] == "Development";
+
             services.AddDbContext<StoreDbContext>(options =>
             {
                 options.UseSqlServer(config.GetConnectionString("DefaultConnection"), sql =>
-                        sql.MigrationsHistoryTable("__ApplicationMigrationsHistory", "app"))
-                .EnableSensitiveDataLogging();
+                    sql.MigrationsHistoryTable("__ApplicationMigrationsHistory", "app"));
+
+                if (isDevelopment)
+                    options.EnableSensitiveDataLogging();
             });
-
-
-            
 
             services.AddDbContext<IdentityStoreDbContext>(options =>
             {
                 options.UseSqlServer(config.GetConnectionString("DefaultConnection"), sql =>
-                        sql.MigrationsHistoryTable("__IdentityMigrationsHistory", "app"))
-                .EnableSensitiveDataLogging();
-            });
+                    sql.MigrationsHistoryTable("__IdentityMigrationsHistory", "app"));
 
+                if (isDevelopment)
+                    options.EnableSensitiveDataLogging();
+            });
             services.Configure<JwtSettings>(config.GetSection(JwtSettings.SectionName));
 
 

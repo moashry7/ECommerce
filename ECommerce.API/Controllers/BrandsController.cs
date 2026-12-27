@@ -14,7 +14,7 @@ using Microsoft.AspNetCore.RateLimiting;
 
 namespace ECommerce.API.Controllers;
 
-
+    
 public class BrandsController(ISender sender, IOutputCacheStore cache) : ApiControllerBase
 {
     private const string AdminRoles = $"{Roles.SuperAdmin},{Roles.Admin}";

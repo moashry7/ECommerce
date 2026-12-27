@@ -12,16 +12,16 @@ namespace ECommerce.UseCases.Products.Specifications
             Query
                 .Where(product => product.Id == id)
                 .Select(product => new GetProductByIdResponse(
-                    product.Id,
-                    product.Name,
-                    product.Description,
-                    product.Price,
-                    product.PictureUrl,
-                    product.ProductType.Name,
-                    product.ProductBrand.Name
-                ));
+                 product.Id,
+                 product.Name,
+                 product.Description,
+                 product.Price,
+                 product.PictureUrl,
+                 ProductBrand: product.ProductBrand.Name,
+                 ProductType: product.ProductType.Name
+                 ));
         }
     }
-   
+
 }
 

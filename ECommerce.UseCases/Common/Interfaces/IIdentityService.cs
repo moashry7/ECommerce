@@ -40,4 +40,12 @@ public interface IIdentityService
     Task<IReadOnlyList<string>> GetRolesAsync(
         Guid userId,
         CancellationToken cancellationToken = default);
+    Task<Result> ResetUnconfirmedPasswordAsync(
+        string email,
+        string password,
+        CancellationToken ct = default);
+    Task<bool> CheckPasswordAsync(
+        string email,
+        string password);
+
 }

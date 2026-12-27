@@ -7,7 +7,7 @@ namespace ECommerce.UseCases.Products.Specifications
     {
         public ProductForUpdateSpecification(Guid id)
         {
-            Query.Where(p => p.Id == id); 
+            Query.Where(p => p.Id == id).AsTracking(); 
         }
     }
 }

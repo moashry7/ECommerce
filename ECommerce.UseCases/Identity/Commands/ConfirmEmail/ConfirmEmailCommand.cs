@@ -1,6 +1,4 @@
 using ECommerce.Domain.Shared;
 using MediatR;
 
-namespace ECommerce.UseCases.Identity.Commands.ConfirmEmail;
-
-public sealed record ConfirmEmailCommand(string Email, string Code) : IRequest<Result<string>>;
+public sealed record ConfirmEmailCommand(string Email, string Code, string Password) : IRequest<Result<string>>;

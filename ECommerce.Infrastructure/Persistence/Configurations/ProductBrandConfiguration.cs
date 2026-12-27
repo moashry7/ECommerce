@@ -14,7 +14,7 @@ namespace ECommerce.Infrastructure.Persistence.Configurations
                    .IsRequired()
                    .HasMaxLength(200);
             builder.HasIndex(b => b.Name)
-                .IsUnique();
+                .IsUnique().HasFilter("[IsDeleted] = 0");
 
         }
     }

@@ -11,14 +11,15 @@ namespace ECommerce.UseCases.Products.Specifications
             Query
                 .OrderBy(product => product.Name)
                 .Select(product => new GetAllProductsResponse(
-                    product.Id,
-                    product.Name,
-                    product.Description,
-                    product.Price,
-                    product.PictureUrl,
-                    product.ProductType.Name,
-                    product.ProductBrand.Name
+                  product.Id,
+                  product.Name,
+                  product.Description,
+                  product.Price,
+                  product.PictureUrl,
+                  ProductBrand: product.ProductBrand.Name,
+                  ProductType: product.ProductType.Name
                 ));
+                
         }
     
     }
