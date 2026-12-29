@@ -53,6 +53,7 @@ namespace ECommerce.Infrastructure
             services.AddScoped<IDataSeeder, ProductTypeSeeder>();
             services.AddScoped<IDataSeeder, DeliveryMethodSeeder>();
             services.AddScoped<IDataSeeder, IdentitySeeder>();
+            services.AddScoped<IDataSeeder, ProductSeeder>();
             services.AddScoped<ISoftDeletInterceptor, SoftDeletInterceptor>();
             services.AddScoped<DataBaseSeeder>();
             services.AddScoped<IProductQueryService, ProductQueryService>();

@@ -46,10 +46,10 @@ public class PaginationMeta
     public bool HasPreviousPage { get; set; }
 
 
-    public PaginationMeta(int pageSize, int pageNumber, int totalCount)
+    public PaginationMeta(int pageNumber, int pageSize, int totalCount)
     {
-        PageSize = pageSize;
         PageNumber = pageNumber;
+        PageSize = pageSize;
         TotalCount = totalCount;
         TotalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
         HasNextPage = PageNumber < TotalPages;

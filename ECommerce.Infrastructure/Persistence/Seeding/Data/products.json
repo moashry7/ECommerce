@@ -1,0 +1,402 @@
+[
+  {
+    "Name": "Nike Essential T-Shirt",
+    "Description": "Soft cotton everyday t-shirt",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+1",
+    "Price": 450,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789001",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789001"
+  },
+  {
+    "Name": "Nike Air Running Shoes",
+    "Description": "Cushioned shoes for daily running",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+2",
+    "Price": 3200,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789001",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789009"
+  },
+  {
+    "Name": "Nike Club Hoodie",
+    "Description": "Fleece hoodie with front pocket",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+3",
+    "Price": 1800,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789001",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789005"
+  },
+  {
+    "Name": "Nike Training Shorts",
+    "Description": "Quick dry shorts for workouts",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+4",
+    "Price": 850,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789001",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789007"
+  },
+  {
+    "Name": "Nike Crew Socks",
+    "Description": "Pack of cushioned sports socks",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+5",
+    "Price": 220,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789001",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789015"
+  },
+  {
+    "Name": "Adidas Ultralight Sneakers",
+    "Description": "Lightweight sneakers for all day wear",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+6",
+    "Price": 2900,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789002",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789009"
+  },
+  {
+    "Name": "Adidas Track Suit Top",
+    "Description": "Zip up top for training",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+7",
+    "Price": 1400,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789002",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789008"
+  },
+  {
+    "Name": "Adidas Logo T-Shirt",
+    "Description": "Classic fit tee with logo print",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+8",
+    "Price": 500,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789002",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789001"
+  },
+  {
+    "Name": "Adidas Football Shorts",
+    "Description": "Breathable shorts for match days",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+9",
+    "Price": 800,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789002",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789007"
+  },
+  {
+    "Name": "Adidas Sports Backpack",
+    "Description": "Spacious backpack with laptop sleeve",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+10",
+    "Price": 650,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789002",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789010"
+  },
+  {
+    "Name": "Puma Fleece Hoodie",
+    "Description": "Warm hoodie for cool evenings",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+11",
+    "Price": 1200,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789003",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789005"
+  },
+  {
+    "Name": "Puma Street Sneakers",
+    "Description": "Retro style casual sneakers",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+12",
+    "Price": 2400,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789003",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789009"
+  },
+  {
+    "Name": "Puma Training Pants",
+    "Description": "Stretch pants for the gym",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+13",
+    "Price": 950,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789003",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789008"
+  },
+  {
+    "Name": "Puma Baseball Cap",
+    "Description": "Adjustable cotton cap",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+14",
+    "Price": 300,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789003",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789010"
+  },
+  {
+    "Name": "Puma Ankle Socks",
+    "Description": "Pack of low cut socks",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+15",
+    "Price": 180,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789003",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789015"
+  },
+  {
+    "Name": "Zara Slim Shirt",
+    "Description": "Slim fit shirt for work and outings",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+16",
+    "Price": 900,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789004",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789002"
+  },
+  {
+    "Name": "Zara Midi Dress",
+    "Description": "Flowy midi dress for any occasion",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+17",
+    "Price": 1300,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789004",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789012"
+  },
+  {
+    "Name": "Zara Pleated Skirt",
+    "Description": "Elegant pleated skirt",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+18",
+    "Price": 850,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789004",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789013"
+  },
+  {
+    "Name": "Zara Leather Look Jacket",
+    "Description": "Modern jacket with zip closure",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+19",
+    "Price": 2600,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789004",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789006"
+  },
+  {
+    "Name": "Zara Tailored Trousers",
+    "Description": "Smart trousers with a clean cut",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+20",
+    "Price": 1100,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789004",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789004"
+  },
+  {
+    "Name": "H&M Summer Dress",
+    "Description": "Light dress for warm days",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+21",
+    "Price": 750,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789005",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789012"
+  },
+  {
+    "Name": "H&M Basic T-Shirt",
+    "Description": "Simple crew neck tee",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+22",
+    "Price": 250,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789005",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789001"
+  },
+  {
+    "Name": "H&M Denim Skirt",
+    "Description": "Casual short denim skirt",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+23",
+    "Price": 500,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789005",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789013"
+  },
+  {
+    "Name": "H&M Knit Sweater",
+    "Description": "Soft knit for layering",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+24",
+    "Price": 700,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789005",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789011"
+  },
+  {
+    "Name": "H&M Cotton Underwear Set",
+    "Description": "Pack of comfortable cotton basics",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+25",
+    "Price": 350,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789005",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789014"
+  },
+  {
+    "Name": "Levi's 501 Jeans",
+    "Description": "Classic straight fit jeans",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+26",
+    "Price": 2200,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789006",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789003"
+  },
+  {
+    "Name": "Levi's 511 Slim Jeans",
+    "Description": "Slim fit jeans with stretch",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+27",
+    "Price": 2400,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789006",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789003"
+  },
+  {
+    "Name": "Levi's Trucker Jacket",
+    "Description": "Iconic denim jacket",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+28",
+    "Price": 3100,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789006",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789006"
+  },
+  {
+    "Name": "Levi's Western Shirt",
+    "Description": "Denim shirt with snap buttons",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+29",
+    "Price": 1500,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789006",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789002"
+  },
+  {
+    "Name": "Levi's Leather Belt",
+    "Description": "Durable belt with metal buckle",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+30",
+    "Price": 900,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789006",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789010"
+  },
+  {
+    "Name": "LC Waikiki Sweater",
+    "Description": "Knitted sweater for winter",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+31",
+    "Price": 650,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789007",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789011"
+  },
+  {
+    "Name": "LC Waikiki Oxford Shirt",
+    "Description": "Cotton shirt for daily wear",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+32",
+    "Price": 450,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789007",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789002"
+  },
+  {
+    "Name": "LC Waikiki Chino Trousers",
+    "Description": "Comfortable chinos",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+33",
+    "Price": 550,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789007",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789004"
+  },
+  {
+    "Name": "LC Waikiki Boxer Pack",
+    "Description": "Soft cotton boxers",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+34",
+    "Price": 200,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789007",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789014"
+  },
+  {
+    "Name": "LC Waikiki Casual Socks",
+    "Description": "Everyday socks pack",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+35",
+    "Price": 120,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789007",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789015"
+  },
+  {
+    "Name": "Pull&Bear Cargo Shorts",
+    "Description": "Casual shorts with side pockets",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+36",
+    "Price": 600,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789008",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789007"
+  },
+  {
+    "Name": "Pull&Bear Graphic T-Shirt",
+    "Description": "Oversized tee with front print",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+37",
+    "Price": 350,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789008",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789001"
+  },
+  {
+    "Name": "Pull&Bear Baggy Jeans",
+    "Description": "Relaxed loose fit jeans",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+38",
+    "Price": 1100,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789008",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789003"
+  },
+  {
+    "Name": "Pull&Bear Oversized Hoodie",
+    "Description": "Relaxed hoodie in heavy cotton",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+39",
+    "Price": 900,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789008",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789005"
+  },
+  {
+    "Name": "Pull&Bear Jogger Trousers",
+    "Description": "Joggers with elastic cuffs",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+40",
+    "Price": 800,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789008",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789004"
+  },
+  {
+    "Name": "Tommy Hilfiger Jacket",
+    "Description": "Water resistant casual jacket",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+41",
+    "Price": 4500,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789009",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789006"
+  },
+  {
+    "Name": "Tommy Hilfiger Polo Tee",
+    "Description": "Cotton polo style t-shirt",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+42",
+    "Price": 1300,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789009",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789001"
+  },
+  {
+    "Name": "Tommy Hilfiger Crew Sweater",
+    "Description": "Premium cotton crew neck",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+43",
+    "Price": 2800,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789009",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789011"
+  },
+  {
+    "Name": "Tommy Hilfiger Stripe Shirt",
+    "Description": "Striped shirt with regular fit",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+44",
+    "Price": 2300,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789009",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789002"
+  },
+  {
+    "Name": "Tommy Hilfiger Wallet",
+    "Description": "Leather bifold wallet",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+45",
+    "Price": 1700,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789009",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789010"
+  },
+  {
+    "Name": "Converse Chuck Taylor",
+    "Description": "Classic canvas sneakers",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+46",
+    "Price": 2000,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789010",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789009"
+  },
+  {
+    "Name": "Converse Chuck 70 High",
+    "Description": "Vintage style high top sneakers",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+47",
+    "Price": 2500,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789010",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789009"
+  },
+  {
+    "Name": "Converse Star T-Shirt",
+    "Description": "Tee with star logo",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+48",
+    "Price": 550,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789010",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789001"
+  },
+  {
+    "Name": "Converse Pullover Hoodie",
+    "Description": "Soft pullover with kangaroo pocket",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+49",
+    "Price": 1400,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789010",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789005"
+  },
+  {
+    "Name": "Converse Canvas Bag",
+    "Description": "Everyday canvas shoulder bag",
+    "PictureUrl": "https://placehold.co/600x600?text=Product+50",
+    "Price": 600,
+    "ProductBrandId": "a1b2c3d4-e5f6-4789-8abc-123456789010",
+    "ProductTypeId": "b1c2d3e4-f5a6-4789-8abc-123456789010"
+  }
+]
