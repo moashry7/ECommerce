@@ -15,7 +15,6 @@
     <PackageReference Include="MediatR" Version="15.0.0" />
     <PackageReference Include="MediatR.Contracts" Version="2.0.1" />
     <PackageReference Include="Microsoft.Extensions.Caching.Hybrid" Version="11.1.0" />
-    <PackageReference Include="Microsoft.Extensions.Options" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>

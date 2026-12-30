@@ -26,10 +26,10 @@ namespace ECommerce.UseCases.Specifications
 
         internal Expression<Func<T, object>> AddInclude<TProperty>(Expression<Func<T, TProperty>> includeExpression)
         {
-            Expression<Func<T, object>> lamda = Expression.Lambda<Func<T, object>>(
+            Expression<Func<T, object>> lambda = Expression.Lambda<Func<T, object>>(
                includeExpression.Body, includeExpression.Parameters);
-            _includes.Add(lamda);
-            return lamda;
+            _includes.Add(lambda);
+            return lambda;
         }
 
         internal void AddThenInclude(LambdaExpression navigation, LambdaExpression parent)

@@ -13,9 +13,9 @@ namespace ECommerce.Infrastructure.Persistence.Specifications
 
             var query = inputQuery;
 
-            query = ApplayPredicates(query, specification);
-            query = ApplayIncludes(query, specification);
-            query = ApplayOrdering(query, specification);
+            query = ApplyPredicates(query, specification);
+            query = ApplyIncludes(query, specification);
+            query = ApplyOrdering(query, specification);
 
             if (applyPaging)
                 query = ApplayPaging(query, specification);
@@ -27,7 +27,7 @@ namespace ECommerce.Infrastructure.Persistence.Specifications
 
         public static IQueryable<T> GetCountQuery<T>(IQueryable<T> inputQuery, ISpecification<T> specification) where T : class
         {
-            var query = ApplayPredicates(inputQuery, specification);
+            var query = ApplyPredicates(inputQuery, specification);
             return ApplayTracking(query, specification);
         }
 
@@ -42,7 +42,7 @@ namespace ECommerce.Infrastructure.Persistence.Specifications
             throw new InvalidOperationException($"Specification {specification.GetType().Name} must define either a Select or SelectMany.");
         }
 
-        private static IQueryable<T> ApplayPredicates<T>(IQueryable<T> query, ISpecification<T> specification)
+        private static IQueryable<T> ApplyPredicates<T>(IQueryable<T> query, ISpecification<T> specification)
         {
             foreach (var whereExpression in specification.WhereExpressions)
             {
@@ -50,7 +50,7 @@ namespace ECommerce.Infrastructure.Persistence.Specifications
             }
             return query;
         }
-        private static IQueryable<T> ApplayIncludes<T>(IQueryable<T> query, ISpecification<T> specification) where T : class
+        private static IQueryable<T> ApplyIncludes<T>(IQueryable<T> query, ISpecification<T> specification) where T : class
         {
             if (specification.Includes.Count == 0)
                 return query;
@@ -82,7 +82,7 @@ namespace ECommerce.Infrastructure.Persistence.Specifications
 
             throw new NotSupportedException($"Include expression '{expression}'must be a simple member access (e.g. x => x.Property)");
         }
-        private static IQueryable<T> ApplayOrdering<T>(IQueryable<T> query, ISpecification<T> specification)
+        private static IQueryable<T> ApplyOrdering<T>(IQueryable<T> query, ISpecification<T> specification)
         {
             if (specification.OrderExpressions.Count == 0)
                 return query;

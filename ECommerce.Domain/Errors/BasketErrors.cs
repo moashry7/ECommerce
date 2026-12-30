@@ -66,9 +66,9 @@ namespace ECommerce.Domain.Errors
             Error.Validation(
                 "Basket.AnonymousBasketNotFound",
                 "The anonymous basket to merge was not found or is already empty");
-        public static readonly Error CannnotMergeSomeBuyer =
+        public static readonly Error CannotMergeSameBuyer =
             Error.Validation(
-                "Basket.CannnotMergeSomeBuyer",
+                "Basket.CannotMergeSameBuyer",
                 "Cannnot merge a basket into itself");
         public static readonly Error AnonymousBuyerRequired =
             Error.Validation(

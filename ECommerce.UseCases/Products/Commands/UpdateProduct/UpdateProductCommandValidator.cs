@@ -1,8 +1,4 @@
-﻿using ECommerce.UseCases.Products.Commands.CreateProduct;
-using FluentValidation;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using FluentValidation;
 
 namespace ECommerce.UseCases.Products.Commands.UpdateProduct
 {

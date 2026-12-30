@@ -5,7 +5,7 @@ namespace ECommerce.UseCases.Products.Enums
 {
 
     [JsonConverter(typeof(JsonStringEnumConverter))]
-    public enum ProductSortFiled
+    public enum ProductSortField
     {
         Name,
         Price,

@@ -8,7 +8,7 @@ namespace ECommerce.Infrastructure.Repositories
 {
     public class UnitOfWork(
         StoreDbContext dbContext,
-        ISoftDeletInterceptor softDeletInterceptor,
+        ISoftDeleteInterceptor softDeleteInterceptor,
         IAuditInterceptor auditInterceptor) : IUnitOfWork
     {
         private readonly ConcurrentDictionary<Type, object> _repos = new();
@@ -18,7 +18,7 @@ namespace ECommerce.Infrastructure.Repositories
 
         public async Task<int> SaveChangesAsync(CancellationToken ct = default)
         {
-            softDeletInterceptor.Apply(dbContext);
+            softDeleteInterceptor.Apply(dbContext);
             auditInterceptor.Apply(dbContext);
             return await dbContext.SaveChangesAsync(ct);
         }

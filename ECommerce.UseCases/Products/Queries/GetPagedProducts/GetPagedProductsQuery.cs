@@ -3,9 +3,7 @@ using ECommerce.Domain.Shared;
 using ECommerce.UseCases.Products.Dtos;
 using ECommerce.UseCases.Products.Enums;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Text;
+
 
 namespace ECommerce.UseCases.Products.Queries.GetPagedProducts
 {
@@ -15,6 +13,6 @@ namespace ECommerce.UseCases.Products.Queries.GetPagedProducts
         string? Search = null,
         Guid? BrandId = null,
         Guid? TypeId = null,
-        ProductSortFiled? SortBy = ProductSortFiled.Name,
+        ProductSortField? SortBy = ProductSortField.Name,
         bool SortDescending = false) : IRequest<Result<PagedResult<GetAllProductsResponse>>>;
 }

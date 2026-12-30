@@ -2,9 +2,6 @@
 using ECommerce.UseCases.Products.Dtos;
 using ECommerce.UseCases.Products.Enums;
 using ECommerce.UseCases.Specifications;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace ECommerce.UseCases.Products.Specifications
 {
@@ -12,7 +9,7 @@ namespace ECommerce.UseCases.Products.Specifications
     {
         public ProductPagedSpecification(string? search = null
             , Guid? brandId = null, Guid? typeId = null
-            , ProductSortFiled? sortBy = null, bool sortDescending = false, int? pageNumber = null, int? pageSize = null)
+            , ProductSortField? sortBy = null, bool sortDescending = false, int? pageNumber = null, int? pageSize = null)
         {
             var query = Query;
             if (!string.IsNullOrWhiteSpace(search))
@@ -28,8 +25,18 @@ namespace ECommerce.UseCases.Products.Specifications
             if (typeId.HasValue)
                 query = query.Where(Product => Product.ProductTypeId == typeId.Value);
 
-            if (sortBy is ProductSortFiled sortField)
+            if (sortBy is ProductSortField sortField)
                 ApplySort(query, sortBy, sortDescending);
+
+            query.Select(p => new GetAllProductsResponse(
+                         p.Id,
+                         p.Name,
+                         p.Description,
+                         p.Price,
+                         p.PictureUrl,
+                         p.ProductBrand.Name,
+                         p.ProductType.Name
+                     ));
 
             if (pageNumber.HasValue && pageSize.HasValue)
             {
@@ -37,57 +44,62 @@ namespace ECommerce.UseCases.Products.Specifications
 
                 query
                     .Skip(skip.Value)
-                    .Take(pageSize.Value)
-                    .Select(p => new GetAllProductsResponse(
+                    .Take(pageSize.Value);
 
-                        p.Id,
-                        p.Name,
-                        p.Description,
-                        p.Price,
-                        p.PictureUrl,
-                        p.ProductBrand.Name,
-                        p.ProductType.Name
-                    ));
             }
-
-
         }
 
-        private void ApplySort(ISpecificationBuilder<Product, GetAllProductsResponse> query, ProductSortFiled? sortBy, bool sortDescending)
+        private void ApplySort(ISpecificationBuilder<Product, GetAllProductsResponse> query, ProductSortField? sortBy, bool sortDescending)
         {
             switch (sortBy)
             {
-                case ProductSortFiled.Name:
-                    query = sortDescending ? query.OrderByDescending(Product => Product.Name)
-                        .ThenBy(Product => Product.Price)
-                        : query.OrderBy(Product => Product.Name)
-                        .ThenBy(Product => Product.Price);
+                case ProductSortField.Name:
+                    query = sortDescending ? query
+                                                  .OrderByDescending(Product => Product.Name)
+                                                  .ThenBy(Product => Product.Price)
+                                                  .ThenBy(p => p.Id)
+                                           : query
+                                                  .OrderBy(Product => Product.Name)
+                                                  .ThenBy(Product => Product.Price)
+                                                  .ThenBy(p => p.Id);
                     break;
 
-                case ProductSortFiled.Price:
-                    query = sortDescending ? query.OrderByDescending(Product => Product.Price)
-                        .ThenBy(Product => Product.Name)
-                        : query.OrderBy(Product => Product.Price)
-                        .ThenBy(Product => Product.Name);
+                case ProductSortField.Price:
+                    query = sortDescending ? query
+                                                  .OrderByDescending(Product => Product.Price)
+                                                  .ThenBy(Product => Product.Name)
+                                                  .ThenBy(p => p.Id)
+                                           : query
+                                                  .OrderBy(Product => Product.Price)
+                                                  .ThenBy(Product => Product.Name)
+                                                  .ThenBy(p => p.Id);
                     break;
 
-                case ProductSortFiled.Brand:
-                    query = sortDescending ? query.OrderByDescending(Product => Product.ProductBrand.Name)
-                        .ThenBy(Product => Product.Name)
-                        : query.OrderBy(Product => Product.ProductBrand.Name)
-                        .ThenBy(Product => Product.Name);
+                case ProductSortField.Brand:
+                    query = sortDescending ? query
+                                                  .OrderByDescending(Product => Product.ProductBrand.Name)
+                                                  .ThenBy(Product => Product.Name)
+                                                  .ThenBy(p => p.Id)
+                                           : query
+                                                  .OrderBy(Product => Product.ProductBrand.Name)
+                                                  .ThenBy(Product => Product.Name)
+                                                  .ThenBy(p => p.Id);
                     break;
 
-                case ProductSortFiled.Type:
-                    query = sortDescending ? query.OrderByDescending(Product => Product.ProductType.Name)
-                        .ThenBy(Product => Product.Name)
-                        : query.OrderBy(Product => Product.ProductType.Name)
-                        .ThenBy(Product => Product.Name);
+                case ProductSortField.Type:
+                    query = sortDescending ? query
+                                                  .OrderByDescending(Product => Product.ProductType.Name)
+                                                  .ThenBy(Product => Product.Name)
+                                                  .ThenBy(p => p.Id)
+                                           : query
+                                                  .OrderBy(Product => Product.ProductType.Name)
+                                                  .ThenBy(Product => Product.Name)
+                                                  .ThenBy(p => p.Id);
                     break;
 
                 default:
                     query = query.OrderBy(Product => Product.Name)
-                        .ThenBy(Product => Product.Price);
+                        .ThenBy(Product => Product.Price).ThenBy(p => p.Id);
                     break;
             }
         }

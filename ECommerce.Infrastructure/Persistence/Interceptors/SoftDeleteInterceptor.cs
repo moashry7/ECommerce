@@ -1,12 +1,10 @@
 ﻿using ECommerce.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
+
 
 namespace ECommerce.Infrastructure.Persistence.Interceptors
 {
-    public sealed class SoftDeletInterceptor : ISoftDeletInterceptor
+    public sealed class SoftDeleteInterceptor : ISoftDeleteInterceptor
     {
         public void Apply(DbContext context)
         {

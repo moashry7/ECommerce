@@ -1,10 +1,7 @@
 ﻿using ECommerce.Domain.Entities;
-using ECommerce.UseCases.Brands.Dtos;
 using ECommerce.UseCases.Specifications;
 using ECommerce.UseCases.Types.Dtos;
-using System;
-using System.Collections.Generic;
-using System.Text;
+
 
 namespace ECommerce.UseCases.Types.Specifications
 {

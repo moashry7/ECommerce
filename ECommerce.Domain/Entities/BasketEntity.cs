@@ -48,7 +48,6 @@ namespace ECommerce.Domain.Entities
 
             return Result.Success();
         }
-
         public Result RemoveItem(Guid productId)
         {
             var item = Items.FirstOrDefault(i => i.ProductId == productId);
@@ -75,9 +74,9 @@ namespace ECommerce.Domain.Entities
         public Result MergeFrom(BasketEntity other)
         {
             if (other.BuyerId == BuyerId)
-                return Result.Failure(BasketErrors.CannnotMergeSomeBuyer);
+                return Result.Failure(BasketErrors.CannotMergeSameBuyer); 
 
-            foreach(var item in other.Items)
+            foreach (var item in other.Items)
             {
 
                 var mergeResult = AddItem(item.ProductId, item.ProductName, item.PictureUrl, item.UnitPrice, item.Quantity);

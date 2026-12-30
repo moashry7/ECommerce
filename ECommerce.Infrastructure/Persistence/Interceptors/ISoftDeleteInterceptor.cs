@@ -2,7 +2,7 @@
 
 namespace ECommerce.Infrastructure.Persistence.Interceptors
 {
-    public interface ISoftDeletInterceptor
+    public interface ISoftDeleteInterceptor
     {
         public void Apply(DbContext context);
     }
